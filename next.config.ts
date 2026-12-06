@@ -1,10 +1,98 @@
 import { withPayload } from '@payloadcms/next/withPayload'
 import type { NextConfig } from 'next'
+
+import { PHASE_PRODUCTION_BUILD } from 'next/constants'
+import fs from 'fs'
+import { createRequire } from 'module'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
+
+/*
+ * The EC2 migration runner (scripts/production-migrate.mjs) runs node_modules/payload/bin.js from the
+ * standalone artifact. The Next server never imports the CLI, so Next's tracer does not follow it:
+ * bin.js loads tsx, tsx loads src/payload.config.ts, and that loads the db adapter, editor, storage
+ * plugin, their dependencies and `next/cache` (src/collections/shared.ts). Listing single packages by
+ * hand failed one missing module at a time (croner, payload/dist, resolve-pkg-maps), so the whole
+ * tree is worked out at build time instead.
+ */
+
+/** `next/*` modules imported by the files the workflow copies for the CLI (src/payload.config.ts and its imports). */
+const NEXT_IMPORTS_LOADED_BY_PAYLOAD_CLI = ['next/cache']
+
+/**
+ * One glob per installed package the CLI can load: every production dependency in package.json and,
+ * resolved the way Node does (nested node_modules first, then the parent folders), their dependencies,
+ * optional and peer dependencies that are installed. `next` itself is not walked (176 MB): the server
+ * trace already copies most of it, and nextEntryPointIncludes adds the rest the CLI needs.
+ */
+function payloadCliPackageIncludes(): string[] {
+  const projectPkg = JSON.parse(fs.readFileSync(path.join(dirname, 'package.json'), 'utf8')) as {
+    dependencies?: Record<string, string>
+  }
+  const skip = new Set(['next'])
+  const found = new Set<string>()
+  const queue: [name: string, fromDir: string][] = Object.keys(projectPkg.dependencies ?? {}).map(
+    (name) => [name, dirname],
+  )
+
+  const resolvePackageDir = (name: string, fromDir: string): string | null => {
+    for (let dir = fromDir; ; dir = path.dirname(dir)) {
+      const candidate = path.join(dir, 'node_modules', name)
+      if (fs.existsSync(path.join(candidate, 'package.json'))) return candidate
+      if (dir === dirname || path.dirname(dir) === dir) return null
+    }
+  }
+
+  while (queue.length) {
+    const [name, fromDir] = queue.pop()!
+    if (skip.has(name)) continue
+    // not installed: an optional binary for another platform, or an optional peer nothing uses
+    const dir = resolvePackageDir(name, fromDir)
+    if (!dir || found.has(dir)) continue
+    found.add(dir)
+    const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8')) as Record<
+      string,
+      Record<string, string> | undefined
+    >
+    for (const field of ['dependencies', 'optionalDependencies', 'peerDependencies']) {
+      for (const dep of Object.keys(pkg[field] ?? {})) queue.push([dep, dir])
+    }
+  }
+
+  // one glob per package; a package nested inside another found package is covered by the outer glob
+  const dirs = [...found]
+  return dirs
+    .filter((dir) => !dirs.some((other) => dir.startsWith(other + path.sep)))
+    .map((dir) => `./${path.relative(dirname, dir).split(path.sep).join('/')}/**/*`)
+    .sort()
+}
+
+/** The files `next/*` entry points load, traced with the copy of @vercel/nft that Next itself uses for standalone output. */
+async function nextEntryPointIncludes(specifiers: string[]): Promise<string[]> {
+  const require = createRequire(import.meta.url)
+  const { nodeFileTrace } = require('next/dist/compiled/@vercel/nft') as {
+    nodeFileTrace: (
+      files: string[],
+      options: { base: string },
+    ) => Promise<{ fileList: Set<string> }>
+  }
+  const { fileList } = await nodeFileTrace(
+    specifiers.map((specifier) => require.resolve(specifier)),
+    { base: dirname },
+  )
+  return [...fileList]
+    .filter((file) => fs.statSync(path.join(dirname, file)).isFile())
+    .map(
+      (file) =>
+        `./${file
+          .split(path.sep)
+          .join('/')
+          .replace(/[[\]{}()*?!]/g, '\\$&')}`,
+    )
+}
 
 // Vercel deployments (previews) must never be indexed; production runs on the EC2 server.
 // Set ALLOW_INDEXING=true if production is ever hosted on Vercel. Matches src/app/robots.ts.
@@ -16,17 +104,8 @@ const nextConfig: NextConfig = {
   // Without them sharp fails to load and next/image silently serves every image at full size
   // (found 2026-11-12: a 1100px logo was sent for a 190px slot). On Linux this glob matches nothing.
   outputFileTracingIncludes: {
-    '/*': [
-      './node_modules/@img/sharp-win32-x64/lib/*',
-      // The EC2 migration runner invokes Payload's CLI from the standalone artifact.
-      // It is not imported by the Next server bundle, so trace its entry point and TS loader explicitly.
-      './node_modules/payload/bin.js',
-      './node_modules/payload/dist/**/*',
-      './node_modules/croner/**/*',
-      './node_modules/tsx/**/*',
-      './node_modules/get-tsconfig/**/*',
-      './node_modules/minimist/**/*',
-    ],
+    '/*': ['./node_modules/@img/sharp-win32-x64/lib/*'],
+    // Production builds also add the Payload CLI's files for the EC2 migration runner (see the default export).
   },
   // every old WordPress URL ends in a slash; they must keep their exact paths
   trailingSlash: true,
@@ -99,7 +178,7 @@ const config = withPayload(nextConfig, { devBundleServerPackages: false })
 const CLIENT_HINT_KEYS = new Set(['accept-ch', 'critical-ch', 'vary'])
 const payloadHeaders = config.headers
 
-export default {
+const finalConfig = {
   ...config,
   async headers() {
     const rules = (await payloadHeaders?.()) ?? []
@@ -116,3 +195,20 @@ export default {
     })
   },
 } satisfies NextConfig
+
+// The Payload CLI files are only needed in the standalone output, so they are worked out for production builds only.
+export default async function configForPhase(phase: string): Promise<NextConfig> {
+  if (phase !== PHASE_PRODUCTION_BUILD) return finalConfig
+  return {
+    ...finalConfig,
+    outputFileTracingIncludes: {
+      ...finalConfig.outputFileTracingIncludes,
+      // Next globs includes again for every route a key matches, so attach this large list to one
+      // always-dynamic route; the standalone output copies the files of all routes together.
+      '/api/\\[\\.\\.\\.slug\\]': [
+        ...payloadCliPackageIncludes(),
+        ...(await nextEntryPointIncludes(NEXT_IMPORTS_LOADED_BY_PAYLOAD_CLI)),
+      ],
+    },
+  }
+}
