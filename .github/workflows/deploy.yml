@@ -79,7 +79,8 @@ jobs:
     name: Transfer Artifact to EC2
     needs: build
     runs-on: [self-hosted, windows, Alliedproduction]
-    timeout-minutes: 10
+    # download + copy (~330 MB), database backup, migrations, and up to 10 minutes waiting for the controller
+    timeout-minutes: 30
 
     steps:
       - name: Download standalone artifact
@@ -238,3 +239,37 @@ jobs:
                 Write-Host $result
                 throw "Blue-Green deployment failed."
               }
+            }
+          }
+
+          throw "Deployment timed out after 10 minutes. Last result: $result"
+
+      - name: Empty the incoming folder
+        # Runs only after the controller reported SUCCESS: the release has been copied into its Blue/Green slot,
+        # so this copy (~330 MB) is no longer used. The next run refills the folder before it migrates.
+        # The site is already live at this point, so a cleanup problem is reported as a warning, not a failure.
+        continue-on-error: true
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $incoming = "C:\DO NOT DELETE\Allied-web\deployment\incoming"
+
+          if (!(Test-Path -LiteralPath $incoming)) {
+            Write-Host "Incoming folder not found. Nothing to clean up."
+            exit 0
+          }
+
+          # Safety check: never empty the folder while a Node process started from it is running.
+          $runningFromIncoming = Get-CimInstance Win32_Process -Filter "Name = 'node.exe'" |
+            Where-Object { $_.CommandLine -and $_.CommandLine.IndexOf($incoming, [StringComparison]::OrdinalIgnoreCase) -ge 0 }
+
+          if ($runningFromIncoming) {
+            Write-Warning "A running Node process was started from $incoming, so the folder was not emptied."
+            exit 0
+          }
+
+          $freedBytes = (Get-ChildItem -LiteralPath $incoming -Recurse -File -Force | Measure-Object Length -Sum).Sum
+          Get-ChildItem -LiteralPath $incoming -Force | Remove-Item -Recurse -Force
+
+          Write-Host ("Incoming folder emptied. Freed {0:N0} MB." -f ($freedBytes / 1MB))
