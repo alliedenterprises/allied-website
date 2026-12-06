@@ -6,6 +6,8 @@ import type { ProductCardData } from '@/components/products/ProductCard'
 import type { Media, Product, ProductCategory } from '@/payload-types'
 import { whatsappProductHref } from './whatsapp'
 
+const isNextProductionBuild = process.env.NEXT_PHASE === 'phase-production-build'
+
 /** A published product with its uploads and categories populated, plus its public path. */
 export type PublicProduct = Omit<Product, 'image' | 'datasheet' | 'category' | 'subcategory'> & {
   image: Media
@@ -76,6 +78,7 @@ export function toCardData(p: PublicProduct): ProductCardData {
 
 /** All categories (main and sub), in editor order. Categories are public, so no access filtering is needed. */
 export const getCategories = cache(async (): Promise<ProductCategory[]> => {
+  if (isNextProductionBuild) return []
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'product-categories',
@@ -100,6 +103,7 @@ export async function getMainCategoryBySlug(slug: string): Promise<ProductCatego
  * so drafts never reach the public site even when called from a signed-in request.
  */
 export const getPublishedProducts = cache(async (): Promise<PublicProduct[]> => {
+  if (isNextProductionBuild) return []
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'products',
