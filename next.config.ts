@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
       // The EC2 migration runner invokes Payload's CLI from the standalone artifact.
       // It is not imported by the Next server bundle, so trace its entry point and TS loader explicitly.
       './node_modules/payload/bin.js',
-      './node_modules/payload/dist/bin/**/*',
+      './node_modules/payload/dist/**/*',
       './node_modules/croner/**/*',
       './node_modules/tsx/**/*',
       './node_modules/get-tsconfig/**/*',
