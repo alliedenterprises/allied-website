@@ -69,6 +69,8 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    'product-categories': ProductCategory;
+    products: Product;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +80,8 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'product-categories': ProductCategoriesSelect<false> | ProductCategoriesSelect<true>;
+    products: ProductsSelect<false> | ProductsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -150,6 +154,7 @@ export interface User {
 export interface Media {
   id: number;
   alt: string;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -161,6 +166,246 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * Main categories (no parent) appear in the header Products menu and have their own page. Sub-categories (with a parent) are the filters on that page. Do not change the slug of a live category: its URL and its products’ URLs are indexed by Google.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "product-categories".
+ */
+export interface ProductCategory {
+  id: number;
+  /**
+   * e.g. "Biometric Devices"
+   */
+  name: string;
+  /**
+   * URL part, e.g. "biometric-devices". Main category page: /products/<slug>/
+   */
+  slug: string;
+  /**
+   * Leave empty for a main category. Pick a main category to make this a sub-category of it.
+   */
+  parent?: (number | null) | ProductCategory;
+  /**
+   * Lower numbers are listed first (menu, sidebar, overview).
+   */
+  order?: number | null;
+  /**
+   * Shown in the menu and the category sidebar.
+   */
+  icon?:
+    | ('fingerprint' | 'face' | 'shield' | 'lock' | 'entrance' | 'barrier' | 'layers' | 'card' | 'software' | 'camera')
+    | null;
+  /**
+   * Main categories: short line under the name in the sidebar, e.g. "Fingerprint and face terminals".
+   */
+  menuDescription?: string | null;
+  /**
+   * Main categories: how the products are displayed on the category page.
+   */
+  layout?: ('standard' | 'detailed') | null;
+  /**
+   * Main categories: heading above the sub-category filter. Defaults to "Shop by category".
+   */
+  filterHeading?: string | null;
+  /**
+   * Main categories: page heading (H1) in the navy banner, e.g. "Biometric Attendance & Access Control Devices". Defaults to the name.
+   */
+  heading?: string | null;
+  /**
+   * Main categories: one short line under the page heading (the product count is added after it). Also used as the search snippet.
+   */
+  intro?: string | null;
+  /**
+   * Main categories: up to two small cards inside the navy banner, each with a short message and a button to another page. Keep the message to one short sentence. Left empty, two default cards are shown (ZKTeco page and quotation).
+   */
+  banners?:
+    | {
+        /**
+         * Bold coloured start, e.g. "Need BioTime software?"
+         */
+        highlight: string;
+        tone?: ('blue' | 'green') | null;
+        text: string;
+        buttonLabel: string;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Main categories: optional longer text shown below the products (buying advice, use cases, FAQs).
+   */
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Main categories: the "Related" box in the sidebar. Use site paths such as /biotime-time-attendance-system-qatar/. Left empty, the other main categories are shown.
+   */
+  relatedLinks?:
+    | {
+        label: string;
+        /**
+         * Small grey line, e.g. "BioTime software"
+         */
+        description?: string | null;
+        href: string;
+        icon?:
+          | (
+              | 'fingerprint'
+              | 'face'
+              | 'shield'
+              | 'lock'
+              | 'entrance'
+              | 'barrier'
+              | 'layers'
+              | 'card'
+              | 'software'
+              | 'camera'
+            )
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Defaults to "<name> in Qatar | Allied Enterprises".
+   */
+  metaTitle?: string | null;
+  /**
+   * Defaults to the intro.
+   */
+  metaDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Only published products appear on the website. The URL is /products/<category>/<slug>/, so changing the slug or main category of a published product changes its URL (indexed by Google): ask before doing so.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: number;
+  /**
+   * Page heading, e.g. "ZKTeco F18 Fingerprint Access Control Terminal".
+   */
+  name: string;
+  /**
+   * Optional shorter name for product cards, e.g. "F18 Fingerprint Terminal". Defaults to the name.
+   */
+  cardTitle?: string | null;
+  /**
+   * Model as printed on the datasheet, e.g. "ZKTeco F18". Shown under the name.
+   */
+  model?: string | null;
+  /**
+   * Manufacturer, e.g. "ZKTeco". Shown beside the model and given to Google as the product brand. Leave empty if unknown.
+   */
+  brand?: string | null;
+  /**
+   * One or two plain sentences about the product. Used for Google when the meta description (sidebar, "Search engine") is empty.
+   */
+  shortDescription: string;
+  /**
+   * Optional label on the photo in "Detailed" category pages, e.g. "New" or "Double Lane". Only true labels.
+   */
+  cardBadge?: string | null;
+  /**
+   * Optional short line under the card title, e.g. "Stainless steel · Bi-directional · IP65".
+   */
+  cardTags?: string | null;
+  /**
+   * Main product photo, ideally on a white background. Its alt text is read by screen readers.
+   */
+  image: number | Media;
+  /**
+   * Optional caption under the photo on the product page.
+   */
+  imageCaption?: string | null;
+  /**
+   * Optional badge, e.g. "Available in Doha, Qatar". Only state what is true today; leave empty if unsure.
+   */
+  availability?: string | null;
+  /**
+   * Short bullet points shown beside the photo (about 4–8).
+   */
+  keyFeatures?:
+    | {
+        feature: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * From the official datasheet only, e.g. "Fingerprint capacity" / "3,000 templates".
+   */
+  specifications?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Optional PDF datasheet, offered as a download.
+   */
+  datasheet?: (number | null) | Media;
+  /**
+   * Detailed description shown at the bottom of the product page (H2/H3 headings, paragraphs, lists). Write original text; do not copy other websites.
+   */
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * URL part, e.g. "zkteco-f18".
+   */
+  slug: string;
+  /**
+   * Main category (header menu).
+   */
+  category: number | ProductCategory;
+  /**
+   * Optional: a sub-category of the main category above (sidebar filter).
+   */
+  subcategory?: (number | null) | ProductCategory;
+  /**
+   * Lower numbers are listed first within a category.
+   */
+  order?: number | null;
+  /**
+   * Defaults to "<name> in Qatar | Allied Enterprises".
+   */
+  metaTitle?: string | null;
+  /**
+   * The snippet Google shows under the title, about 150–160 characters. Mention the product and Qatar naturally. Defaults to the short description.
+   */
+  metaDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -193,6 +438,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'product-categories';
+        value: number | ProductCategory;
+      } | null)
+    | ({
+        relationTo: 'products';
+        value: number | Product;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -265,6 +518,7 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -276,6 +530,86 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "product-categories_select".
+ */
+export interface ProductCategoriesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  parent?: T;
+  order?: T;
+  icon?: T;
+  menuDescription?: T;
+  layout?: T;
+  filterHeading?: T;
+  heading?: T;
+  intro?: T;
+  banners?:
+    | T
+    | {
+        highlight?: T;
+        tone?: T;
+        text?: T;
+        buttonLabel?: T;
+        href?: T;
+        id?: T;
+      };
+  content?: T;
+  relatedLinks?:
+    | T
+    | {
+        label?: T;
+        description?: T;
+        href?: T;
+        icon?: T;
+        id?: T;
+      };
+  metaTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products_select".
+ */
+export interface ProductsSelect<T extends boolean = true> {
+  name?: T;
+  cardTitle?: T;
+  model?: T;
+  brand?: T;
+  shortDescription?: T;
+  cardBadge?: T;
+  cardTags?: T;
+  image?: T;
+  imageCaption?: T;
+  availability?: T;
+  keyFeatures?:
+    | T
+    | {
+        feature?: T;
+        id?: T;
+      };
+  specifications?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  datasheet?: T;
+  description?: T;
+  slug?: T;
+  category?: T;
+  subcategory?: T;
+  order?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

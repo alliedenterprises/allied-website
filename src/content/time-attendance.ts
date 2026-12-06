@@ -22,7 +22,7 @@ export const taHero = {
   // 2026-11-22 (AI search research): direct answer first so answer engines can quote it; every fact is already
   // confirmed on this page (devices, software, installation all over Qatar, WPS salary file, AMC). The old
   // WordPress lead is kept as the first paragraph below.
-  lead: 'Allied Enterprises, the authorized ZKTeco distributor in Qatar, supplies and installs fingerprint, face, palm and card attendance machines with BioTime or Sunbird software. We connect attendance to your payroll, including the WPS salary file, and support the system under an annual maintenance contract anywhere in Qatar.',
+  lead: 'Allied Enterprises, the authorized ZKTeco distributor in Qatar, supplies and installs fingerprint, face, palm and card attendance machines with BioTime or Sunbird software. We connect attendance to your payroll, including the WPS salary file, and support the system under an annual maintenance contract anywhere in Qatar from our offices in Doha.',
   text: [
     'Have you been looking for a reliable and efficient time and attendance system in Qatar to streamline the amount of time spent on payroll each month?',
     'If you’re frustrated by manual time sheet systems and want to manage your workforce more effectively, it’s time to implement a time attendance system through Allied Enterprises, a time attendance system solution provider in Qatar with on site support and on shore software application programmers.',
@@ -73,6 +73,7 @@ export const taDevices = {
     'Features differ between models and versions, so ask us for the datasheet of any model before you order.',
   ] as ContentBlock[],
   links: [
+    { label: 'ZKTeco biometric attendance machines', href: '/products/biometric-devices/' },
     { label: 'ZKTeco products in Qatar', href: '/zkteco-qatar/' },
     { label: 'BioTime attendance software', href: '/biotime-time-attendance-system-qatar/' },
   ],
@@ -117,13 +118,25 @@ export const taPrice = {
   links: [{ label: 'Request a quotation', href: '/contact-us/' }],
 }
 
+// 2026-12-06: the old WordPress filler ("How a time attendance system helps your business", generic text with
+// unsourced "proven to cut costs") replaced with original content (keyword-research-2026-11-22.md B1, approved
+// by the owner). Facts only from the site: BioTime rosters, shifts, overtime, leave, WPS report, mobile app and
+// geofencing (biotime.ts, from ZKTeco's official pages); WPS SIF from our payroll software, or export to the
+// customer's payroll (payroll-integration.ts); multi-site reporting to one server or cloud account (taChoose).
 export const taBenefits = {
-  heading: 'How a time attendance system helps your business',
+  heading: 'ZKTeco attendance for Qatar workplaces',
   text: [
-    'Unlike the traditional working facet, nowadays the work flow in industries has a novel approach. The works in industries are sophisticated and knotted, for which an access of the management in all areas is a must. To make the workflow smooth and easy, the employees should be on time and even. To maintain all these possible in an industry, the ZKTeco Time attendance and access control system, give an access to the attendance of all employees and maintain the workflow in industries smoothly. With the assistance of this system, the management gets a control over the productivity of the potentiality of the employees of their enterprise.',
-    'Time attendance system enables the employer to have a record of each employee working under him, the time he or she starts the work, and stops the work. Apart of this, it also gives the authorities a well managed information regarding annual leave, sick leave and compensatory time off.',
-    'These solutions are designed to help you monitor, record and manage your workforce attendance more effectively and save you money. Recording every aspect of your employee’s time and attendance behaviour has been proven to cut costs and streamline procedures. Our Time and Attendance System provides real time management information and combines time recording options to suit all business types.',
-    'It makes the employees more productive in their area of work, as they become more cautious of their work scheme modulated by punctuality in life. Punctuality molds an individual solidly. Time attendance attractive feature is to bring in punctuality into one’s life and make him or her understand the benefits of it.',
+    'A ZKTeco attendance system replaces paper registers and spreadsheets with an exact record of when each employee starts and finishes work. Every punch is tied to a face, palm, fingerprint or card, so nobody can clock in for a colleague.',
+    { subheading: 'Shifts, rosters and overtime' },
+    'In ZKTeco BioTime you set your shifts, rosters and overtime rules once, and the software applies them to every punch. Supervisors no longer work out hours by hand: worked hours, overtime and leave balances are calculated for you and ready in the attendance reports.',
+    { subheading: 'From attendance to the WPS salary file' },
+    'Approved hours can go straight into our payroll software, which produces the WPS Salary Information File (SIF) you upload to your bank. If you keep your current payroll, we export attendance in the layout it imports or connect it to your ERP.',
+    { subheading: 'Several sites, one system' },
+    'Terminals at your office, warehouse, project sites and labour accommodation all send punches to the same BioTime server or BioTime Cloud account, so HR sees every location in one place. Field staff can punch in with the mobile app from approved locations, using geofencing.',
+  ] as ContentBlock[],
+  links: [
+    { label: 'Payroll & WPS integration', href: '/payroll-integration-qatar/' },
+    { label: 'BioTime attendance software', href: '/biotime-time-attendance-system-qatar/' },
   ],
 }
 

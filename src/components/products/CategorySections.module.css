@@ -1,0 +1,310 @@
+/* Category page bands. Sizes follow the reference layout: 1104px column (16px gutter on phones),
+   20px H1 in a navy banner with 34px quick-action buttons and info cards, 40px grey product band. */
+.hero,
+.body,
+.content {
+  --c-line: #e5e7eb;
+  --c-soft: #f3f4f6;
+  --c-strong: #101828;
+  --c-body: #364153;
+  --c-muted: #6a7282;
+  --c-body-band: #f8f9fc;
+}
+
+:global([data-theme='dark']) :is(.hero, .body, .content) {
+  --c-line: rgba(255, 255, 255, 0.12);
+  --c-soft: rgba(255, 255, 255, 0.06);
+  --c-strong: #f2f4f8;
+  --c-body: #c9d0dd;
+  --c-muted: #aab2c3;
+  --c-body-band: #0a0f1c;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 1136px; /* 1104px content + 2 x 16px gutter */
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Navy banner ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 0 48px; /* 28px of the bottom padding is the wave */
+  /* same gradient as the breadcrumb bar above, so the two read as one band */
+  background: linear-gradient(90deg, #13307a 0%, #1d3f9a 100%);
+}
+
+.heroInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.heroText {
+  max-width: 640px;
+}
+
+.heroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16.5px;
+  color: #2f5bd3;
+  background: #e3eafc;
+  border-radius: 9999px;
+}
+
+.heroBadge svg {
+  width: 11px;
+  height: 11px;
+}
+
+.heroLocation {
+  font-size: 12px;
+  line-height: 16px;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.heroHeading {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  color: #fff;
+}
+
+.heroIntro {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.heroActions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.heroWhatsapp,
+.heroQuote,
+.heroCall {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  text-decoration: none;
+  border-radius: 8px;
+  transition:
+    background 0.2s,
+    filter 0.2s;
+}
+
+.heroWhatsapp {
+  color: #fff;
+  background: #1fa855;
+}
+
+.heroQuote {
+  color: #fff;
+  background: #2f5bd3;
+}
+
+.heroCall {
+  color: #364153;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+}
+
+.heroWhatsapp:hover,
+.heroQuote:hover {
+  filter: brightness(1.08);
+}
+
+.heroCall:hover {
+  background: #f3f4f6;
+}
+
+.heroWhatsapp svg {
+  width: 15px;
+  height: 15px;
+}
+
+.heroQuote svg,
+.heroCall svg {
+  width: 13px;
+  height: 13px;
+}
+
+.wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 28px;
+}
+
+/* the banner sits directly on the grey product band */
+.wave {
+  fill: var(--c-body-band);
+}
+
+/* ---------- Info links inside the banner: two translucent cards side by side ---------- */
+.heroLinks {
+  display: grid;
+  flex-basis: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 12px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blue {
+  --link-accent: #c7d4f5;
+  --link-button: #2f5bd3;
+}
+
+.green {
+  --link-accent: #86efac;
+  --link-button: #15803d;
+}
+
+.heroLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+}
+
+.heroLinkText {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.heroLinkText svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin-top: 0.5px;
+  color: var(--link-accent);
+}
+
+.heroLinkText strong {
+  font-weight: 600;
+  color: var(--link-accent);
+}
+
+.heroLinkButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: #fff;
+  text-decoration: none;
+  background: var(--link-button);
+  border-radius: 8px;
+  transition: filter 0.2s;
+}
+
+.heroLinkButton:hover {
+  filter: brightness(1.12);
+}
+
+.heroLinkButton svg {
+  width: 13px;
+  height: 13px;
+}
+/* ---------- Grey product band ---------- */
+.body {
+  padding: 40px 0;
+  background: var(--c-body-band);
+}
+
+/* ---------- Optional rich text ---------- */
+.content {
+  padding: 40px 0;
+  background: var(--header-solid);
+  border-top: 1px solid var(--c-soft);
+}
+
+/* ---------- Focus ---------- */
+.heroWhatsapp:focus-visible,
+.heroQuote:focus-visible,
+.heroCall:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.heroLinkButton:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .heroHeading {
+    font-size: 18px;
+  }
+
+  .heroLinks {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .heroLink {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+}

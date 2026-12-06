@@ -1,0 +1,248 @@
+/* 240px sidebar + 3-column grid (16px gaps); below 1024px the filter becomes a row of chips */
+.layout {
+  --c-line: #e5e7eb;
+  --c-soft: #f3f4f6;
+  --c-head: #f9fafb;
+  --c-strong: #101828;
+  --c-body: #364153;
+  --c-muted: #6a7282;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+:global([data-theme='dark']) .layout {
+  --c-line: rgba(255, 255, 255, 0.12);
+  --c-soft: rgba(255, 255, 255, 0.07);
+  --c-head: rgba(255, 255, 255, 0.04);
+  --c-strong: #f2f4f8;
+  --c-body: #c9d0dd;
+  --c-muted: #aab2c3;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: sticky;
+  top: 120px;
+  display: grid;
+  gap: 12px;
+}
+
+.box {
+  overflow: hidden;
+  background: var(--header-solid);
+  border: 1px solid var(--c-line);
+  border-radius: 16px;
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.1),
+    0 1px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+.boxHeading {
+  margin: 0;
+  padding: 14px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  background: var(--c-head);
+  border-bottom: 1px solid var(--c-soft);
+}
+
+.filters {
+  display: grid;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+}
+
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 17.5px;
+  text-align: left;
+  color: var(--c-body);
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.filter:hover {
+  background: var(--c-soft);
+}
+
+.filter:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+.filterIcon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--c-muted);
+}
+
+.filterName {
+  flex: 1;
+}
+
+.count {
+  flex: none;
+  min-width: 18px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+  color: var(--c-muted);
+  background: var(--c-soft);
+  border-radius: 9999px;
+}
+
+.active,
+.active:hover {
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg, #13307a 0%, #2f5bd3 100%);
+}
+
+.active .filterIcon {
+  color: #fff;
+}
+
+.active .count {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Grid ---------- */
+.status {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--c-muted);
+}
+
+.status strong {
+  font-weight: 700;
+  color: var(--c-strong);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Below 1024px: chips above the grid, related links after it ---------- */
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* the sidebar's boxes become items of the layout: filter first, products, then the related links */
+  .sidebar {
+    display: contents;
+  }
+
+  .sidebar > * {
+    order: 2;
+    margin-top: 32px;
+  }
+
+  .sidebar > .box:first-child {
+    order: 0;
+    margin-top: 0;
+    overflow: visible;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .main {
+    order: 1;
+  }
+
+  .sidebar > .box:first-child .boxHeading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 0 0 8px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .filter {
+    gap: 6px;
+    width: auto;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    white-space: nowrap;
+    color: var(--c-body);
+    background: var(--header-solid);
+    border: 1px solid var(--c-line);
+    border-radius: 9999px;
+  }
+
+  .filterIcon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .count {
+    padding: 1px 6px;
+  }
+
+  /* repeat the active look: the chip background above would otherwise override it */
+  .filter.active {
+    color: #fff;
+    background: linear-gradient(90deg, #13307a 0%, #2f5bd3 100%);
+    border-color: #2f5bd3;
+  }
+}
+
+@media (max-width: 1023px) {
+  .gridDetailed {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* detailed cards carry a description: one per row on phones */
+  .grid.gridDetailed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

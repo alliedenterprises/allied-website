@@ -96,7 +96,13 @@ export const acWhichEntrance = {
     },
     'Entrances they can control:',
     {
-      list: ['Doors with electric locks', 'Tripod turnstiles', 'Flap and swing barriers', 'Speed gates', 'Vehicle barriers and parking gates'],
+      list: [
+        'Doors with electric locks',
+        'Tripod turnstiles',
+        'Flap and swing barriers',
+        'Speed gates',
+        'Vehicle barriers and parking gates',
+      ],
     },
     'As a rule of thumb: card or face readers on office doors; flap or swing barriers with face or card readers in the main lobby; tripod or full-height turnstiles for staff entrances and sites; and vehicle barriers with UHF or number-plate readers for car parks.',
   ] as ContentBlock[],
@@ -104,6 +110,30 @@ export const acWhichEntrance = {
     { label: 'ZKTeco products in Qatar', href: '/zkteco-qatar/' },
     { label: 'Gate barrier systems', href: '/zkteco-qatar-gate-barrier-system/' },
     { label: 'RFID, barcode & NFC solutions', href: '/rfid-barcode-nfc-solutions-qatar/' },
+  ],
+}
+
+// 2026-12-06: for "ZKTeco access control Qatar" (this page owns it: keyword-research-2026-11-22.md §4).
+// Product families only, as already named on /zkteco-qatar/ (zkteco.ts zktecoProducts) and the gate barrier
+// page; no controller or reader model numbers until confirmed against the published catalogue.
+export const acZkteco = {
+  heading: 'ZKTeco Access Control Products We Install',
+  text: [
+    'As the authorized ZKTeco distributor in Qatar, we supply and install ZKTeco access control for every type of entrance, so readers, locks, entrances and software come from one manufacturer and one local team.',
+    {
+      list: [
+        'SpeedFace series face recognition terminals for touchless entry at office doors and lobbies',
+        'Palm, fingerprint and card readers for doors, server rooms, stores and other secure areas',
+        'Tripod turnstiles, flap barriers and swing barriers, such as the Comet series, for staff and visitor entrances',
+        'Parking barriers such as the BGM1000, with UHF and number-plate (LPR) readers, for car parks and gated compounds',
+      ],
+    },
+    'Many ZKTeco terminals handle both access control and time attendance, so staff can open the door and clock in with the same face or card. ZKTeco BioTime, the attendance software we install, also includes a simple access control module.',
+  ] as ContentBlock[],
+  links: [
+    { label: 'ZKTeco access control products', href: '/products/access-control-security-systems/' },
+    { label: 'ZKTeco entrance systems', href: '/products/entrance-systems/' },
+    { label: 'ZKTeco in Qatar', href: '/zkteco-qatar/' },
   ],
 }
 

@@ -1,0 +1,48 @@
+/* 41px navy strip with 12px crumbs */
+.bar {
+  --edge: max(96px, calc((100% - 1440px) / 2 + 96px));
+  /* 12px below the header card: the header wrapper already has 20px bottom padding (Header.module.css .wrap) */
+  margin-top: -8px;
+  padding: 12.5px var(--edge);
+  background: linear-gradient(90deg, #13307a 0%, #1d3f9a 100%);
+}
+
+/* product pages: line up with their 1104px content column (16px gutter on phones) */
+.bar.narrow {
+  --edge: max(16px, calc((100% - 1104px) / 2));
+}
+
+/* the shared breadcrumb has a bottom margin for hero use; none inside the strip */
+.inner :global(ol) {
+  gap: 4px 8px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.inner :global(a) {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.inner :global(a:hover) {
+  color: #fff;
+}
+
+.inner :global(li[aria-current='page']) {
+  font-weight: 500;
+  color: #fff;
+}
+
+@media (max-width: 1180px) {
+  .bar {
+    --edge: 32px;
+    margin-top: -2px; /* header wrapper padding is 14px here */
+  }
+}
+
+@media (max-width: 640px) {
+  .bar {
+    --edge: 16px;
+  }
+}

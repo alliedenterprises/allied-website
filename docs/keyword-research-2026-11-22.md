@@ -75,6 +75,11 @@ No competitor that was seen shows proof of ZKTeco authorization.
 | BioTime software Qatar                                                       | `/biotime-time-attendance-system-qatar/`          |                                                                                                                                                                    |
 | Best attendance software Qatar (list articles)                               | none: off-page                                    | Seek a listing in the existing roundups rather than writing our own list                                                                                           |
 | Specific models (SpeedFace V5L, ProFace X…)                                  | none: gap                                         | The owner declined `/products/` (9 November). See §5 B3                                                                                                            |
+| ZKTeco installation Qatar                                                    | `/zkteco-qatar/` (installation section)           | Added 2026-12-06 as an H2 section + FAQ, not a separate page (narrow topic, thin-page risk)                                                                        |
+| ZKTeco access control Qatar                                                  | `/access-control-system-qatar/`                   | 2026-12-06: title now starts "ZKTeco", ZKTeco products section added, links to the catalogue                                                                       |
+| ZKTeco biometric machine Qatar                                               | `/products/biometric-devices/`                    | Catalogue category (rebuilt 2026-11-30). Linked from `/zkteco-qatar/` and `/time-attendance-system-qatar/`; meta title and intro are edited in Payload             |
+
+**2026-12-06 decision:** a suggested list proposed separate pages for "ZKTeco supplier", "ZKTeco authorized distributor", "ZKTeco installation" and so on. These were **not** built as separate URLs: supplier, distributor and dealer are one intent and stay on `/zkteco-qatar/` (separate pages would cannibalize it and risk being doorway pages). Each search was mapped to its owner page above instead.
 
 ## 5. Opportunity slate
 

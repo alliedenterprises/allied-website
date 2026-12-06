@@ -20,7 +20,7 @@ import {
 } from '@/content/time-attendance'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Time Attendance System in Qatar | Allied Enterprises',
+  title: 'ZKTeco Time Attendance System in Qatar | Allied Enterprises',
   description:
     'Fingerprint, face and palm attendance machines in Qatar from the authorized ZKTeco distributor, with BioTime software, payroll export, installation and support.',
   path: '/time-attendance-system-qatar/',
@@ -47,7 +47,12 @@ export default function TimeAttendancePage() {
         links={taWhyAllied.links}
         tinted
       />
-      <SplitFeature id="devices-heading" heading={taDevices.heading} text={taDevices.text} links={taDevices.links} />
+      <SplitFeature
+        id="devices-heading"
+        heading={taDevices.heading}
+        text={taDevices.text}
+        links={taDevices.links}
+      />
       <SplitFeature
         id="choose-heading"
         heading={taChoose.heading}
@@ -55,9 +60,25 @@ export default function TimeAttendancePage() {
         links={taChoose.links}
         tinted
       />
-      <SplitFeature id="price-heading" heading={taPrice.heading} text={taPrice.text} links={taPrice.links} />
-      <SplitFeature id="benefits-heading" heading={taBenefits.heading} text={taBenefits.text} tinted />
-      <SplitFeature id="cloud-heading" heading={taCloud.heading} text={taCloud.text} links={taCloud.links} />
+      <SplitFeature
+        id="price-heading"
+        heading={taPrice.heading}
+        text={taPrice.text}
+        links={taPrice.links}
+      />
+      <SplitFeature
+        id="benefits-heading"
+        heading={taBenefits.heading}
+        text={taBenefits.text}
+        links={taBenefits.links}
+        tinted
+      />
+      <SplitFeature
+        id="cloud-heading"
+        heading={taCloud.heading}
+        text={taCloud.text}
+        links={taCloud.links}
+      />
       <FaqList heading={taFaq.heading} items={taFaq.items} />
       <CtaBanner
         eyebrow={ctaBanner.eyebrow}

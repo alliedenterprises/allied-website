@@ -12,12 +12,13 @@ import {
   acNotEnough,
   acWhatIs,
   acWhichEntrance,
+  acZkteco,
 } from '@/content/access-control'
 import { company } from '@/content/company'
 import { ctaBanner } from '@/content/home'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Access Control System in Qatar | Allied Enterprises',
+  title: 'ZKTeco Access Control System in Qatar | Allied Enterprises',
   description:
     'Access control systems in Qatar using cards, PIN codes, tags and biometrics, integrated with turnstiles, speed gates and security doors. Installed in Doha.',
   path: '/access-control-system-qatar/',
@@ -52,11 +53,17 @@ export default function AccessControlPage() {
         links={acWhichEntrance.links}
       />
       <SplitFeature
+        id="zkteco-heading"
+        heading={acZkteco.heading}
+        text={acZkteco.text}
+        links={acZkteco.links}
+        tinted
+      />
+      <SplitFeature
         id="contact-heading"
         heading={acContact.heading}
         text={acContact.text}
         links={acContact.links}
-        tinted
       />
       <CtaBanner
         eyebrow={ctaBanner.eyebrow}

@@ -16,15 +16,16 @@ import {
   zktecoCertificate,
   zktecoFaq,
   zktecoHero,
+  zktecoInstallation,
   zktecoProcess,
   zktecoProducts,
   zktecoWhy,
 } from '@/content/zkteco'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'ZKTeco Qatar: Authorized Distributor & Dealer | Allied Enterprises',
+  title: 'ZKTeco Supplier in Qatar: Authorized Distributor | Allied Enterprises',
   description:
-    'Authorized ZKTeco distributor and dealer in Qatar: attendance terminals, BioTime, access control and barriers, installed and supported by Allied Enterprises in Doha.',
+    'ZKTeco supplier and authorized distributor in Qatar: attendance terminals, BioTime, access control and barriers, installed and supported by our team in Doha.',
   path: '/zkteco-qatar/',
 })
 
@@ -69,7 +70,18 @@ export default function ZktecoPage() {
         imageStyle="product"
         imageSide="right"
       />
-      <CheckGrid id="why-heading" heading={zktecoWhy.heading} items={zktecoWhy.items} links={zktecoWhy.links} />
+      <CheckGrid
+        id="why-heading"
+        heading={zktecoWhy.heading}
+        items={zktecoWhy.items}
+        links={zktecoWhy.links}
+      />
+      <SplitFeature
+        id="installation-heading"
+        heading={zktecoInstallation.heading}
+        text={zktecoInstallation.text}
+        links={zktecoInstallation.links}
+      />
       <ProcessSteps
         id="process-heading"
         heading={zktecoProcess.heading}

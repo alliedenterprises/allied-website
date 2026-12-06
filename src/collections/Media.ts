@@ -12,5 +12,16 @@ export const Media: CollectionConfig = {
       required: true,
     },
   ],
-  upload: true,
+  // Files are stored in Cloudinary (payload.config.ts). Images and PDF datasheets only: no SVG/HTML/XML,
+  // which could run scripts when opened from our domain.
+  upload: {
+    mimeTypes: [
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'image/avif',
+      'image/gif',
+      'application/pdf',
+    ],
+  },
 }

@@ -27,7 +27,9 @@
   box-shadow: var(--glass-shadow);
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
-  transition: background-color 0.25s ease, border-radius 0.3s ease;
+  transition:
+    background-color 0.25s ease,
+    border-radius 0.3s ease;
 }
 
 :global([data-scrolled]) .header {
@@ -94,7 +96,9 @@
   text-decoration: none;
   white-space: nowrap;
   border-radius: 4px;
-  transition: color 0.2s, background 0.2s;
+  transition:
+    color 0.2s,
+    background 0.2s;
 }
 
 .navLink:hover,
@@ -132,11 +136,16 @@
   background: var(--header-solid);
   border: 1px solid var(--dropdown-border);
   border-radius: 8px;
-  box-shadow: 0 18px 44px rgba(19, 48, 122, 0.18), 0 2px 8px rgba(19, 48, 122, 0.08);
+  box-shadow:
+    0 18px 44px rgba(19, 48, 122, 0.18),
+    0 2px 8px rgba(19, 48, 122, 0.08);
   opacity: 0;
   visibility: hidden;
   transform: translateY(6px);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s;
 }
 
 :global([data-theme='dark']) .dropdown {
@@ -195,6 +204,29 @@
   color: var(--text-muted);
   text-decoration: none;
   transition: all 0.15s;
+}
+
+/* product categories: icon tile before the label */
+.dropdownLink:has(.dropdownIcon) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dropdownIcon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: var(--brand-accent);
+  background: var(--hover);
+  border-radius: 8px;
+}
+
+.dropdownIcon svg {
+  width: 19px;
+  height: 19px;
 }
 
 .dropdownLink[aria-current='page'] {
@@ -266,13 +298,19 @@
   text-decoration: none;
   border-radius: 4px;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 8px 20px rgba(19, 48, 122, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow:
+    0 8px 20px rgba(19, 48, 122, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .cta:hover {
   transform: translateY(-1px);
-  box-shadow: 0 12px 26px rgba(19, 48, 122, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 12px 26px rgba(19, 48, 122, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .cta svg {

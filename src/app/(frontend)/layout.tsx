@@ -8,7 +8,8 @@ import { themeInitScript } from '@/components/layout/theme'
 import { WhatsAppButton } from '@/components/layout/WhatsAppButton'
 import { LocalBusinessJsonLd } from '@/components/seo/LocalBusinessJsonLd'
 import { company } from '@/content/company'
-import { headerCta, mainNav } from '@/content/navigation'
+import { headerCta, mainNav, withProductMenu } from '@/content/navigation'
+import { getMenuCategories } from '@/lib/products'
 import { shareImage } from '@/lib/seo'
 import './styles.css'
 
@@ -44,7 +45,10 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Products dropdown = main product categories from Payload; saving a category revalidates every page's header
+  const navItems = withProductMenu(mainNav, await getMenuCategories())
+
   return (
     // suppressHydrationWarning: the inline theme script may change data-theme before React hydrates
     <html lang="en" data-theme="light" className={outfit.variable} suppressHydrationWarning>
@@ -56,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <Header navItems={mainNav} cta={headerCta} />
+        <Header navItems={navItems} cta={headerCta} />
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>

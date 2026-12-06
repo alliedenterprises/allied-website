@@ -10,9 +10,13 @@ Company website for Allied Enterprises WLL (Doha, Qatar) — Next.js + Payload C
 
 After changing any Payload collection/global, run `npm run generate:types`.
 
+## Production Payload deployment
+
+The Windows EC2 setup, protected environment file, PostgreSQL migrations, Blue-Green rollout, backup, and rollback steps are documented in [Production Payload setup](docs/production-payload-setup.md). Production CI backs up PostgreSQL and applies migrations once before invoking the existing Blue-Green controller. Uploaded media remains in Cloudinary, outside the release folders.
+
 ## Production
 
-Built on a dev machine and run on the Windows server with PM2 on port 3002 behind IIS:
+Built as a standalone Next.js artifact on CI and deployed to the Windows server by the existing Blue-Green controller behind IIS. Each slot uses its own port; both load the shared production Payload and Cloudinary settings.
 
 ```
 npm run build

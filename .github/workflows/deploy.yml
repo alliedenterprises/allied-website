@@ -50,6 +50,20 @@ jobs:
             Copy-Item "public" "deploy-package/public" -Recurse -Force
           }
 
+          # Include Payload runtime config and migrations for the EC2 migration step.
+          # Media binaries are stored in Cloudinary and are not packaged.
+          New-Item -ItemType Directory -Force -Path "deploy-package/src" | Out-Null
+          Copy-Item "src/payload.config.ts" "deploy-package/src/payload.config.ts" -Force
+          Copy-Item "src/collections" "deploy-package/src/collections" -Recurse -Force
+          New-Item -ItemType Directory -Force -Path "deploy-package/src/content" | Out-Null
+          Copy-Item "src/content/productIcons.ts" "deploy-package/src/content/productIcons.ts" -Force
+          New-Item -ItemType Directory -Force -Path "deploy-package/src/lib" | Out-Null
+          Copy-Item "src/lib/cloudinaryStorage.ts" "deploy-package/src/lib/cloudinaryStorage.ts" -Force
+          Copy-Item "src/migrations" "deploy-package/src/migrations" -Recurse -Force
+          Copy-Item "tsconfig.json" "deploy-package/tsconfig.json" -Force
+          New-Item -ItemType Directory -Force -Path "deploy-package/scripts" | Out-Null
+          Copy-Item "scripts/production-migrate.mjs" "deploy-package/scripts/production-migrate.mjs" -Force
+
           Write-Host "Standalone deployment package prepared."
 
       - name: Upload deployment artifact
@@ -96,7 +110,6 @@ jobs:
             Remove-Item -Recurse -Force
 
           robocopy $source $destination /E /COPY:DAT /R:2 /W:2
-
           $copyExitCode = $LASTEXITCODE
 
           if ($copyExitCode -ge 8) {
@@ -113,6 +126,76 @@ jobs:
 
           exit 0
 
+      - name: Back up PostgreSQL and apply Payload migrations
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $destination = "C:\DO NOT DELETE\Allied-web\deployment\incoming"
+          $envFile = "C:\DO NOT DELETE\Allied-web\config\production.env"
+          $backupDirectory = "C:\DO NOT DELETE\Allied-web\backups\postgres"
+
+          if (!(Test-Path "$destination\scripts\production-migrate.mjs")) {
+            throw "Production migration runner is missing from the artifact."
+          }
+
+          if (!(Test-Path "$destination\src\migrations\index.ts")) {
+            throw "Payload migrations are missing from the artifact."
+          }
+
+          if (!(Test-Path "$destination\node_modules\payload\bin.js")) {
+            throw "Payload CLI is missing from the standalone artifact."
+          }
+
+          if (!(Test-Path "$destination\node_modules\tsx\dist\esm\api\index.mjs")) {
+            throw "Payload's TypeScript CLI loader is missing from the standalone artifact."
+          }
+
+          $pgBin = "C:\Program Files\PostgreSQL\17\bin"
+          if (!(Test-Path "$pgBin\pg_dump.exe") -or !(Test-Path "$pgBin\pg_restore.exe")) {
+            throw "PostgreSQL backup tools were not found at $pgBin. No migration was run."
+          }
+          $env:PATH = "$pgBin;$env:PATH"
+          if (!(Get-Command pg_dump -ErrorAction SilentlyContinue)) {
+            throw "pg_dump.exe is not on the runner PATH. No migration was run."
+          }
+
+          if (!(Get-Command pg_restore -ErrorAction SilentlyContinue)) {
+            throw "pg_restore.exe is not on the runner PATH. No migration was run."
+          }
+
+          $nodeBin = "C:\DO NOT DELETE\Allied-web\runtimes\node-v24.22.1-win-x64"
+          $nodeExe = Join-Path $nodeBin "node.exe"
+
+          if (!(Test-Path $nodeExe)) {
+            throw "Node.js 24.22.1 was not found at $nodeExe. No migration was run."
+          }
+
+          # Use the versioned Node only in this workflow process; leave system PATH unchanged.
+          $env:PATH = "$nodeBin;$env:PATH"
+          $nodeVersion = [version](& $nodeExe -p "process.versions.node")
+          $supportedNode = (($nodeVersion.Major -eq 22) -and ($nodeVersion -ge [version]'22.23.4')) -or (($nodeVersion.Major -ge 24) -and ($nodeVersion -ge [version]'24.22.1'))
+
+          if (!$supportedNode) {
+            throw "Unsupported Node.js version $nodeVersion. No migration was run."
+          }
+
+          if (!(Test-Path $envFile)) {
+            throw "Protected production environment file not found at $envFile. No migration was run."
+          }
+
+          $env:PAYLOAD_CONFIG_PATH = Join-Path $destination "src\payload.config.ts"
+          Push-Location $destination
+          try {
+            & $nodeExe "--env-file=$envFile" ".\scripts\production-migrate.mjs" "--backup-dir" $backupDirectory
+            if ($LASTEXITCODE -ne 0) {
+              throw "PostgreSQL backup or Payload migration failed with exit code $LASTEXITCODE. Blue-Green deployment will not start."
+            }
+          }
+          finally {
+            Pop-Location
+          }
+
       - name: Deploy website using Blue-Green controller
         shell: powershell
         run: |
@@ -122,15 +205,14 @@ jobs:
 
           # Remove the previous deployment result.
           if (Test-Path $resultFile) {
-              Remove-Item $resultFile -Force
+            Remove-Item $resultFile -Force
           }
 
           Write-Host "Triggering AlliedWebsiteDeployment..."
-
           schtasks /run /tn AlliedWebsiteDeployment
 
           if ($LASTEXITCODE -ne 0) {
-              throw "Could not trigger the deployment task."
+            throw "Could not trigger the deployment task."
           }
 
           Write-Host "Deployment task triggered. Waiting for result..."
@@ -140,24 +222,19 @@ jobs:
           $result = ""
 
           while ($elapsed -lt $timeout) {
+            Start-Sleep -Seconds 3
+            $elapsed += 3
 
-              Start-Sleep -Seconds 3
-              $elapsed += 3
+            if (Test-Path $resultFile) {
+              $result = Get-Content $resultFile -Raw
 
-              if (Test-Path $resultFile) {
-                  $result = Get-Content $resultFile -Raw
-
-                  if ($result -match "^SUCCESS:") {
-                      Write-Host "DEPLOYMENT SUCCESSFUL" -ForegroundColor Green
-                      Write-Host $result
-                      exit 0
-                  }
-
-                  if ($result -match "^FAILED:") {
-                      Write-Host $result
-                      throw "Blue-Green deployment failed."
-                  }
+              if ($result -match "^SUCCESS:") {
+                Write-Host "DEPLOYMENT SUCCESSFUL" -ForegroundColor Green
+                Write-Host $result
+                exit 0
               }
-          }
 
-          throw "Deployment timed out after 10 minutes. Last result: $result"
+              if ($result -match "^FAILED:") {
+                Write-Host $result
+                throw "Blue-Green deployment failed."
+              }

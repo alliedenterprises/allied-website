@@ -1,0 +1,252 @@
+/* Card sizes follow the reference grid: 4:3 white photo plate (12px padding), 12px title, 11px model,
+   two 35px outline buttons with 11px text, 16px corners. */
+.card {
+  --c-line: #e5e7eb;
+  --c-strong: #101828;
+  --c-faint: #99a1af;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--header-solid);
+  border: 1px solid var(--c-line);
+  border-radius: 16px;
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.1),
+    0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+:global([data-theme='dark']) .card {
+  --c-line: rgba(255, 255, 255, 0.12);
+  --c-strong: #f2f4f8;
+  --c-faint: #8a93a6;
+}
+
+.card:hover {
+  border-color: #c7d4f5;
+  box-shadow:
+    0 10px 15px -3px rgba(19, 48, 122, 0.12),
+    0 4px 6px -4px rgba(19, 48, 122, 0.12);
+}
+
+/* white plate in both themes: product photos are shot on white */
+.media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #ffffff;
+  border-bottom: 1px solid var(--c-line);
+}
+
+/* absolutely placed so a tall photo cannot stretch the 4:3 plate */
+.image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.04);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  padding: 12px 12px 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16.5px;
+  color: var(--c-strong);
+}
+
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.titleLink:hover {
+  color: var(--brand-accent);
+}
+
+.model {
+  margin: 2px 0 0;
+  padding: 0 12px;
+  font-size: 11px;
+  line-height: 16.5px;
+  color: var(--c-faint);
+}
+
+.actions {
+  display: grid;
+  gap: 6px;
+  margin-top: auto;
+  padding: 12px 12px 12px;
+}
+
+.details,
+.order {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 35px;
+  padding: 8px 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16.5px;
+  text-decoration: none;
+  border-radius: 8px;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.details {
+  color: #2f5bd3;
+  border: 1px solid #c7d4f5;
+}
+
+.details:hover {
+  color: #fff;
+  background: #2f5bd3;
+  border-color: #2f5bd3;
+}
+
+:global([data-theme='dark']) .details {
+  color: #8fb0ff;
+  border-color: rgba(143, 176, 255, 0.35);
+}
+
+:global([data-theme='dark']) .details:hover {
+  color: #0e1320;
+  background: #8fb0ff;
+  border-color: #8fb0ff;
+}
+
+.order {
+  color: #00873a;
+  border: 1px solid #b9f8cf;
+}
+
+.order:hover {
+  color: #fff;
+  background: #1fa855;
+  border-color: #1fa855;
+}
+
+:global([data-theme='dark']) .order {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+:global([data-theme='dark']) .order:hover {
+  color: #fff;
+}
+
+.details svg,
+.order svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.details:focus-visible,
+.order:focus-visible,
+.titleLink:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Detailed variant: grey plate with a label, left-aligned 14px title and tags,
+   buttons side by side ---------- */
+.detailed .media {
+  background: #f9fafb;
+  border-bottom: 0;
+}
+
+:global([data-theme='dark']) .detailed .media {
+  background: #ffffff;
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  color: #fff;
+  background: #2f5bd3;
+  border-radius: 9999px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.detailed .body {
+  padding: 16px;
+  text-align: left;
+}
+
+.detailed .title {
+  padding: 0;
+  font-size: 14px;
+  line-height: 19.25px;
+}
+
+.tags {
+  margin: 2px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16.5px;
+  color: var(--c-faint);
+}
+
+.detailed .actions {
+  display: flex;
+  gap: 8px;
+  padding: 16px 0 0;
+}
+
+.detailed .details,
+.detailed .order {
+  flex: 1;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .image {
+    transition: none;
+  }
+
+  .card:hover .image {
+    transform: none;
+  }
+}

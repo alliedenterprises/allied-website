@@ -16,7 +16,16 @@ const nextConfig: NextConfig = {
   // Without them sharp fails to load and next/image silently serves every image at full size
   // (found 2026-11-12: a 1100px logo was sent for a 190px slot). On Linux this glob matches nothing.
   outputFileTracingIncludes: {
-    '/*': ['./node_modules/@img/sharp-win32-x64/lib/*'],
+    '/*': [
+      './node_modules/@img/sharp-win32-x64/lib/*',
+      // The EC2 migration runner invokes Payload's CLI from the standalone artifact.
+      // It is not imported by the Next server bundle, so trace its entry point and TS loader explicitly.
+      './node_modules/payload/bin.js',
+      './node_modules/payload/dist/bin/**/*',
+      './node_modules/tsx/**/*',
+      './node_modules/get-tsconfig/**/*',
+      './node_modules/minimist/**/*',
+    ],
   },
   // every old WordPress URL ends in a slash; they must keep their exact paths
   trailingSlash: true,
@@ -26,14 +35,17 @@ const nextConfig: NextConfig = {
     globalNotFound: true,
   },
   async headers() {
-    return blockIndexing ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }] : []
+    return blockIndexing
+      ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]
+      : []
   },
   // Old WordPress URLs that will not be rebuilt, sent straight to the closest new page (permanent, one hop).
-  // These three appear as Google sitelinks under the brand search (checked 2026-11-10), so they must not 404.
+  // These appear as Google sitelinks under the brand search (checked 2026-11-10), so they must not 404.
   // Approved by the owner 2026-11-10. Never remove a redirect; record every change in docs/url-inventory.md.
+  // (/products/ → /zkteco-qatar/ was removed on 2026-11-30 with the owner's approval: /products/ is now
+  // rebuilt as the product catalogue, so the old URL serves 200 at its own path.)
   async redirects() {
     return [
-      { source: '/products/', destination: '/zkteco-qatar/', permanent: true },
       { source: '/vision/', destination: '/about-us/', permanent: true },
       { source: '/team-allied/', destination: '/about-us/', permanent: true },
       // WordPress shortlink of the old access control page; Google still lists it (search checked 2026-11-22).

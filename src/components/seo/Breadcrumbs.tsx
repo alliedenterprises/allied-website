@@ -27,11 +27,15 @@ type BreadcrumbsProps = {
   fallbackName: string
   /** Light text for dark hero panels */
   onDark?: boolean
+  /** Pages below a menu page (e.g. a product under /products/): the crumbs between Home and this page */
+  parents?: readonly Crumb[]
 }
 
 /** Visible breadcrumb plus matching BreadcrumbList JSON-LD (same items, so they never disagree). */
-export function Breadcrumbs({ path, fallbackName, onDark = false }: BreadcrumbsProps) {
-  const trail = breadcrumbTrail(path, fallbackName)
+export function Breadcrumbs({ path, fallbackName, onDark = false, parents }: BreadcrumbsProps) {
+  const trail = parents
+    ? [{ name: 'Home', path: '/' }, ...parents, { name: fallbackName, path }]
+    : breadcrumbTrail(path, fallbackName)
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -50,7 +54,10 @@ export function Breadcrumbs({ path, fallbackName, onDark = false }: BreadcrumbsP
         // static, trusted data only
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <nav aria-label="Breadcrumb" className={`${styles.breadcrumb} ${onDark ? styles.onDark : ''}`}>
+      <nav
+        aria-label="Breadcrumb"
+        className={`${styles.breadcrumb} ${onDark ? styles.onDark : ''}`}
+      >
         <ol>
           {trail.map((crumb, i) =>
             i === trail.length - 1 ? (

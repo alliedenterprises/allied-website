@@ -11,6 +11,7 @@ import { ThemeToggle } from './ThemeToggle'
 import { TopBar } from './TopBar'
 import styles from './Header.module.css'
 import { BrandText } from '@/components/ui/BrandText'
+import { CategoryIcon } from '@/components/ui/CategoryIcon'
 
 type HeaderProps = {
   navItems: NavItem[]
@@ -45,6 +46,11 @@ export function Header({ navItems, cta }: HeaderProps) {
                     {item.children.map((child) => (
                       <li key={child.href}>
                         <ActiveLink href={child.href} className={styles.dropdownLink}>
+                          {child.icon && (
+                            <span className={styles.dropdownIcon}>
+                              <CategoryIcon name={child.icon} />
+                            </span>
+                          )}
                           <BrandText text={child.label} />
                         </ActiveLink>
                       </li>
@@ -80,7 +86,14 @@ export function Header({ navItems, cta }: HeaderProps) {
 
 function ChevronIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      aria-hidden="true"
+    >
       <path d="m6 9 6 6 6-6" />
     </svg>
   )
@@ -88,7 +101,14 @@ function ChevronIcon({ className }: { className?: string }) {
 
 function ArrowIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
       <path d="M7 17 17 7M8 7h9v9" />
     </svg>
   )

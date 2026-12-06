@@ -1,6 +1,10 @@
 import type { MetadataRoute } from 'next'
 
 import { company } from '@/content/company'
+import { categoryPath, getMainCategories, getPublishedProducts } from '@/lib/products'
+
+// Saving a product revalidates the sitemap (src/collections/Products.ts); hourly refresh as a fallback.
+export const revalidate = 3600
 
 // Live, canonical pages only: add each new page here, with its trailing slash.
 const paths = [
@@ -8,6 +12,7 @@ const paths = [
   '/about-us/',
   '/contact-us/',
   '/zkteco-qatar/',
+  '/products/',
   '/time-management/',
   '/it-infrastructure-qatar/',
   '/applications/',
@@ -38,6 +43,24 @@ const paths = [
   '/rfid-barcode-nfc-solutions-qatar/',
 ]
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((path) => ({ url: `${company.domain}${path}` }))
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const pages: MetadataRoute.Sitemap = paths.map((path) => ({ url: `${company.domain}${path}` }))
+
+  // Main category pages and published products (drafts are filtered out in getPublishedProducts).
+  // If the database is unreachable the fixed pages are still served; the next revalidation adds the rest.
+  let catalogue: MetadataRoute.Sitemap = []
+  try {
+    const [categories, products] = await Promise.all([getMainCategories(), getPublishedProducts()])
+    catalogue = [
+      ...categories.map((c) => ({
+        url: `${company.domain}${categoryPath(c)}`,
+        lastModified: c.updatedAt,
+      })),
+      ...products.map((p) => ({ url: `${company.domain}${p.href}`, lastModified: p.updatedAt })),
+    ]
+  } catch (error) {
+    console.error('sitemap: could not load product categories/products', error)
+  }
+
+  return [...pages, ...catalogue]
 }
