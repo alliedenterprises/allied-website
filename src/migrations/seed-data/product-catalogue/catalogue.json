@@ -1,0 +1,1142 @@
+{
+  "exportedAt": "2026-12-06T14:07:44.966Z",
+  "files": [
+    {
+      "name": "ts1000-tripod-turnstile.png",
+      "alt": "TS1000 Stainless Steel Tripod Turnstile Gate-image"
+    },
+    {
+      "name": "zkteco-horus-h1.png",
+      "alt": "horus-h1-image"
+    },
+    {
+      "name": "zkteco-horus-h1-datasheet.pdf",
+      "alt": "datasheet"
+    },
+    {
+      "name": "zkteco-proface-x.png",
+      "alt": "proface"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Biometric Devices",
+      "slug": "biometric-devices",
+      "order": 1,
+      "icon": "fingerprint",
+      "menuDescription": null,
+      "layout": "standard",
+      "filterHeading": null,
+      "heading": null,
+      "intro": "ZKTeco face recognition, fingerprint, palm and card attendance terminals, supplied, installed and supported in Qatar by the authorized ZKTeco distributor in Doha.",
+      "content": null,
+      "metaTitle": "ZKTeco Attendance Terminals & Models in Qatar | Allied Enterprises",
+      "metaDescription": null,
+      "parent": null,
+      "banners": [
+        {
+          "highlight": "Need a full attendance system?",
+          "tone": "green",
+          "text": "See how we set up terminals, BioTime software and payroll integration for businesses in Qatar.",
+          "buttonLabel": "Time Attendance Systems",
+          "href": "/time-attendance-system-qatar/"
+        },
+        {
+          "highlight": "ZKTeco in Qatar?",
+          "tone": "blue",
+          "text": "See our ZKTeco page: product families, BioTime software, our 2026 distributor certificate and local support.",
+          "buttonLabel": "ZKTeco Qatar",
+          "href": "/zkteco-qatar/"
+        }
+      ],
+      "relatedLinks": []
+    },
+    {
+      "name": "Access Control & Security Systems",
+      "slug": "access-control-security-systems",
+      "order": 2,
+      "icon": "shield",
+      "menuDescription": null,
+      "layout": "standard",
+      "filterHeading": null,
+      "heading": null,
+      "intro": null,
+      "content": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "parent": null,
+      "banners": [],
+      "relatedLinks": []
+    },
+    {
+      "name": "Entrance Systems",
+      "slug": "entrance-systems",
+      "order": 3,
+      "icon": "entrance",
+      "menuDescription": null,
+      "layout": "detailed",
+      "filterHeading": "Filter by type",
+      "heading": null,
+      "intro": null,
+      "content": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "parent": null,
+      "banners": [],
+      "relatedLinks": []
+    }
+  ],
+  "products": [
+    {
+      "name": "TS1000 Stainless Steel Tripod Turnstile Gate",
+      "cardTitle": "TS1000 Stainless Steel Tripod Turnstile Gate",
+      "model": "TS1000",
+      "brand": "ZKTeco",
+      "shortDescription": "The TS1000 is a tripod turnstile in a 304 stainless steel cabinet, with bi-directional entry and exit control, an anti-tailgating three-arm rotor and arms that drop automatically on power failure. Works with card, fingerprint and face readers. Supplied and installed in Qatar by Allied Enterprises.",
+      "cardBadge": "",
+      "cardTags": null,
+      "imageCaption": "TS1000 Stainless Steel Tripod Turnstile Gate — Doha,Qatar",
+      "availability": null,
+      "description": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "children": [
+            {
+              "tag": "h2",
+              "type": "heading",
+              "format": "start",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "Product Description",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": null
+            },
+            {
+              "tag": "h3",
+              "type": "heading",
+              "format": "start",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "TS1000 Tripod Turnstile Gate — Doha,Qatar",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": null
+            },
+            {
+              "type": "paragraph",
+              "format": "start",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "The ",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                },
+                {
+                  "mode": "normal",
+                  "text": "TS1000",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 1,
+                  "version": 1
+                },
+                {
+                  "mode": "normal",
+                  "text": " is a compact stainless steel waist-high tripod turnstile gate designed for controlled pedestrian access in offices, schools, factories, gyms, and public facilities. Its robust ",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                },
+                {
+                  "mode": "normal",
+                  "text": "304 stainless steel",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 1,
+                  "version": 1
+                },
+                {
+                  "mode": "normal",
+                  "text": " cabinet and three-arm anti-tailgating mechanism ensure reliable access control while allowing a throughput of ",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                },
+                {
+                  "mode": "normal",
+                  "text": "30–45 persons per minute",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 1,
+                  "version": 1
+                },
+                {
+                  "mode": "normal",
+                  "text": ".",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": null,
+              "textStyle": "",
+              "textFormat": 0
+            },
+            {
+              "type": "paragraph",
+              "format": "start",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "The TS1000 supports Wiegand 26/34 and RS485 interfaces for integration with RFID card readers, fingerprint terminals, face recognition systems, and QR code scanners. The fail-safe design ensures arms drop automatically during a power failure, allowing safe evacuation.",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": null,
+              "textStyle": "",
+              "textFormat": 0
+            },
+            {
+              "tag": "ul",
+              "type": "list",
+              "start": 1,
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "type": "listitem",
+                  "value": 1,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Compact 304 stainless steel cabinet — rust & vandal resistant",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 2,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Bi-directional operation — independent entry/exit control",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 3,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Anti-tailgating three-arm rotor mechanism",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 4,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Fail-safe: arms drop automatically on power failure",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 5,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "LED & buzzer status indicators",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 6,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Compatible with RFID card, fingerprint & face recognition readers",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 7,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Emergency free-pass mode for evacuation",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 8,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Easy integration with access control systems",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 9,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Suitable for offices, schools, factories & gyms",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                }
+              ],
+              "listType": "bullet",
+              "direction": null
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [],
+              "direction": null,
+              "textStyle": "",
+              "textFormat": 0
+            }
+          ],
+          "direction": null
+        }
+      },
+      "slug": "ts1000-tripod-turnstile",
+      "order": 0,
+      "metaTitle": null,
+      "metaDescription": null,
+      "category": "entrance-systems",
+      "subcategory": null,
+      "image": "ts1000-tripod-turnstile.png",
+      "datasheet": null,
+      "keyFeatures": [
+        {
+          "feature": "Compact 304 stainless steel cabinet — rust & vandal resistant"
+        },
+        {
+          "feature": "Bi-directional operation — independent entry/exit control"
+        },
+        {
+          "feature": "Anti-tailgating three-arm rotor mechanism"
+        },
+        {
+          "feature": "Fail-safe: arms drop automatically on power failure"
+        },
+        {
+          "feature": "LED & buzzer status indicators"
+        },
+        {
+          "feature": "Compatible with RFID card, fingerprint & face recognition readers"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "name": "ZKTeco Horus H1 Face Recognition Terminal",
+      "cardTitle": "ZKTeco Horus H1 Face Recognition Terminal",
+      "model": "ZKTeco Horus H1",
+      "brand": "ZKTeco",
+      "shortDescription": "The ZKTeco Horus H1 is a face recognition terminal with a 7-inch HD IPS touchscreen, 6,000 face templates, face, RFID card and PIN verification, and TCP/IP and Wi-Fi connectivity. Supplied, installed and supported in Qatar by Allied Enterprises.",
+      "cardBadge": null,
+      "cardTags": null,
+      "imageCaption": "ZKTeco Horus H1 Face Recognition Terminal — 7\" HD IPS, 6,000 Templates, Qatar",
+      "availability": "Available in Doha, Qatar",
+      "description": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "children": [
+            {
+              "tag": "h3",
+              "type": "heading",
+              "format": "start",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "ZKTeco Horus H1 Face Recognition Terminal — Doha,Qatar",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": null
+            },
+            {
+              "type": "paragraph",
+              "format": "start",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "The ",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                },
+                {
+                  "mode": "normal",
+                  "text": "ZKTeco Horus H1",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 1,
+                  "version": 1
+                },
+                {
+                  "mode": "normal",
+                  "text": " is a premium face recognition terminal featuring a ",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                },
+                {
+                  "mode": "normal",
+                  "text": "7\" HD IPS touchscreen",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 1,
+                  "version": 1
+                },
+                {
+                  "mode": "normal",
+                  "text": ", 6,000 face templates, and face, RFID card, and PIN verification. With TCP/IP + Wi-Fi connectivity and ultra-fast 0.2-second recognition, it is ideal for offices, hotels, hospitals, and high-traffic facilities across Qatar.",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": null,
+              "textStyle": "",
+              "textFormat": 0
+            },
+            {
+              "tag": "h4",
+              "type": "heading",
+              "format": "start",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "Key Features",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": null
+            },
+            {
+              "tag": "ul",
+              "type": "list",
+              "start": 1,
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "type": "listitem",
+                  "value": 1,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Advanced visible-light face recognition — 6,000 template capacity",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 2,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "7\" HD IPS touchscreen for intuitive navigation, enrollment, and real-time feedback",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 3,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Ultra-fast < 0.2-second face verification for smooth high-traffic entry",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 4,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "TCP/IP + Wi-Fi — flexible wired or wireless installation anywhere in your facility",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 5,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Supports face recognition, RFID card, and PIN — use any combination",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 6,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "10,000 RFID card records and 100,000 transaction log capacity",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 7,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Wiegand 26/34-bit output — compatible with standard access control panels",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 8,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Built-in relay output for direct door lock control",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 9,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Tamper detection alarm — instant alert if device is removed or attacked",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                }
+              ],
+              "listType": "bullet",
+              "direction": null
+            }
+          ],
+          "direction": null
+        }
+      },
+      "slug": "zkteco-horus-h1",
+      "order": 0,
+      "metaTitle": "horus-h1 in qatar,allied enterprises",
+      "metaDescription": "ZKTeco Horus H1 face recognition terminal in Qatar: 7\" HD touchscreen, 6,000 faces, RFID card and PIN, Wi-Fi. Supplied and installed by Allied Enterprises.",
+      "category": "biometric-devices",
+      "subcategory": null,
+      "image": "zkteco-horus-h1.png",
+      "datasheet": "zkteco-horus-h1-datasheet.pdf",
+      "keyFeatures": [
+        {
+          "feature": "Advanced face recognition — 6,000 templates"
+        },
+        {
+          "feature": "7\" HD IPS touchscreen for easy operation"
+        },
+        {
+          "feature": "TCP/IP + Wi-Fi dual connectivity"
+        },
+        {
+          "feature": "Multi-mode: face, RFID card, PIN"
+        },
+        {
+          "feature": "Wiegand 26/34-bit output"
+        },
+        {
+          "feature": "Tamper alarm & door relay control"
+        }
+      ],
+      "specifications": []
+    },
+    {
+      "name": "ZKTeco ProFace X Enterprise Face Recognition Terminal",
+      "cardTitle": "ZKTeco ProFace X Enterprise Face Recognition Terminal",
+      "model": "ZKTeco ProFace X",
+      "brand": "ZKTeco",
+      "shortDescription": "The ZKTeco ProFace X is a multi-biometric terminal with 50,000 face templates, palm vein, fingerprint, RFID card and PIN verification, an 8-inch Full HD touchscreen, TCP/IP, Wi-Fi and 4G, and 1,000,000 transaction records. Supplied, installed and supported in Qatar by Allied Enterprises.",
+      "cardBadge": null,
+      "cardTags": null,
+      "imageCaption": "Proface x",
+      "availability": "Available in Doha, Qatar",
+      "description": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "children": [
+            {
+              "tag": "h2",
+              "type": "heading",
+              "format": "start",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "Product Description",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": null
+            },
+            {
+              "tag": "h3",
+              "type": "heading",
+              "format": "start",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "ZKTeco ProFace X Enterprise Face Recognition Terminal — Doha,Qatar",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": null
+            },
+            {
+              "type": "paragraph",
+              "format": "start",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "The ",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                },
+                {
+                  "mode": "normal",
+                  "text": "ZKTeco ProFace X",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 1,
+                  "version": 1
+                },
+                {
+                  "mode": "normal",
+                  "text": " is an enterprise-grade multi-biometric terminal featuring palm vein, face recognition, fingerprint, and RFID card verification. With ",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                },
+                {
+                  "mode": "normal",
+                  "text": "50,000 face templates",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 1,
+                  "version": 1
+                },
+                {
+                  "mode": "normal",
+                  "text": ", an 8\" HD touchscreen, and TCP/IP + Wi-Fi + 4G connectivity, it is designed for corporate headquarters, hospitals, universities, industrial plants, and high-security sites across Qatar.",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": null,
+              "textStyle": "",
+              "textFormat": 0
+            },
+            {
+              "tag": "h4",
+              "type": "heading",
+              "format": "start",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "Key Features",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": null
+            },
+            {
+              "tag": "ul",
+              "type": "list",
+              "start": 1,
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "type": "listitem",
+                  "value": 1,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Palm vein + face recognition combination — industry-leading accuracy for enterprise security",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 2,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "50,000 face templates and 10,000 palm vein templates for large campuses",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 3,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "1,000,000 transaction records for comprehensive enterprise audit logs",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 4,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "8\" Full HD IPS touchscreen — large display for effortless enrollment and management",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 5,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "TCP/IP + Wi-Fi + 4G triple connectivity — deploy anywhere without compromise",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 6,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Face, palm vein, fingerprint, RFID card, and PIN — 5-mode verification flexibility",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 7,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Wiegand 26/34-bit output for integration with all access control panels",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 8,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Built-in relay output for direct door lock control",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                },
+                {
+                  "type": "listitem",
+                  "value": 9,
+                  "format": "start",
+                  "indent": 0,
+                  "version": 1,
+                  "children": [
+                    {
+                      "mode": "normal",
+                      "text": "Tamper detection alarm — instant alert if device is removed or tampered with",
+                      "type": "text",
+                      "style": "",
+                      "detail": 0,
+                      "format": 0,
+                      "version": 1
+                    }
+                  ],
+                  "direction": null
+                }
+              ],
+              "listType": "bullet",
+              "direction": null
+            }
+          ],
+          "direction": null
+        }
+      },
+      "slug": "zkteco-proface-x",
+      "order": 0,
+      "metaTitle": "zkteco-proface-x in Qatar | Allied Enterprises",
+      "metaDescription": "The ZKTeco ProFace X is a multi-biometric terminal with 50,000 face templates,etc Supplied, installed and supported in Qatar by Allied Enterprises.",
+      "category": "biometric-devices",
+      "subcategory": null,
+      "image": "zkteco-proface-x.png",
+      "datasheet": null,
+      "keyFeatures": [
+        {
+          "feature": "50,000 face templates — enterprise scale"
+        },
+        {
+          "feature": "Palm vein recognition for highest security"
+        },
+        {
+          "feature": "8\" full HD IPS touchscreen"
+        },
+        {
+          "feature": "TCP/IP + Wi-Fi + 4G triple connectivity"
+        },
+        {
+          "feature": "Fingerprint + RFID card + PIN support"
+        },
+        {
+          "feature": "1,000,000 transaction record capacity"
+        }
+      ],
+      "specifications": []
+    }
+  ]
+}

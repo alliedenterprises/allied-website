@@ -123,6 +123,17 @@ export async function uploadToCloudinary(args: {
   })
 }
 
+/** Cloudinary delivery URL of the original file at a storage path (also used by scripts/export-product-catalogue.ts). */
+export function deliveryUrlFor(storageFilePath: string): string {
+  const resourceType = resourceTypeOf(storageFilePath)
+  return client().url(publicIdFor(storageFilePath), {
+    resource_type: resourceType,
+    type: 'upload',
+    ...(resourceType === 'image' ? { format: deliveryFormatOf(storageFilePath) } : {}),
+    secure: true,
+  })
+}
+
 /** Request headers worth passing on to Cloudinary (partial downloads and conditional requests). */
 const FORWARDED_REQUEST_HEADERS = ['range', 'if-none-match', 'if-modified-since']
 /** Cloudinary response headers worth passing back to the browser / next/image. */
@@ -167,14 +178,7 @@ export const cloudinaryAdapter =
           prefixQueryParam: params.prefix,
           req,
         })
-        const url = client().url(publicIdFor(storageFilePath), {
-          resource_type: resourceTypeOf(storageFilePath),
-          type: 'upload',
-          ...(resourceTypeOf(storageFilePath) === 'image'
-            ? { format: deliveryFormatOf(storageFilePath) }
-            : {}),
-          secure: true,
-        })
+        const url = deliveryUrlFor(storageFilePath)
 
         // fetch() would decompress a gzipped body, making the forwarded Content-Length wrong: ask for the raw bytes
         const upstreamHeaders = new Headers({ 'accept-encoding': 'identity' })
