@@ -113,6 +113,12 @@ const nextConfig: NextConfig = {
     // branded 404 for unmatched URLs (src/app/global-not-found.tsx): the app has two root layouts
     // (public site and Payload admin), so a normal root not-found page cannot be used
     globalNotFound: true,
+    // Payload's admin drawers (upload "Create new" / "Choose from existing") run as Server Actions. IIS forwards
+    // requests to Node without the public Host, so Next's origin check rejected them (500, drawer stuck loading;
+    // found 2026-12-07). Allow only our own domain: the CSRF check still blocks every other origin.
+    serverActions: {
+      allowedOrigins: ['alliedeprs.com', 'www.alliedeprs.com'],
+    },
   },
   async headers() {
     return blockIndexing
