@@ -34,26 +34,19 @@ export const productsPage = {
   quoteGeneral: 'Hello Allied Enterprises, I would like help choosing a product and a quotation.',
 } as const
 
-// Category page (/products/<category>/) banner and its info cards around the Payload content.
+// Category page (/products/<category>/) banner and its info links around the Payload content.
 // The "Authorized ZKTeco Distributor" badge rests on the 2026 certificate for Qatar (src/content/zkteco.ts).
 export const categoryPage = {
   heroBadge: 'Authorized ZKTeco Distributor',
   heroLocation: 'Doha, Qatar',
-  // shown when a category has no info cards of its own in Payload
+  // shown when a category has no info links of its own in Payload. No quotation link: the banner's
+  // "Get a Quote" button already goes to the contact page.
   defaultBanners: [
     {
       tone: 'blue',
       highlight: 'ZKTeco in Qatar?',
-      text: 'See our ZKTeco page: product families, BioTime software, our 2026 distributor certificate and local support.',
       buttonLabel: 'ZKTeco Qatar',
       href: '/zkteco-qatar/',
-    },
-    {
-      tone: 'green',
-      highlight: 'Need help choosing?',
-      text: 'Tell us your staff numbers, doors or site and our Doha team will suggest models and send a quotation.',
-      buttonLabel: 'Request a Quote',
-      href: '/contact-us/',
     },
   ],
 } as const

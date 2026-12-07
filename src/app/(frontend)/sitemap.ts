@@ -3,8 +3,11 @@ import type { MetadataRoute } from 'next'
 import { company } from '@/content/company'
 import { categoryPath, getMainCategories, getPublishedProducts } from '@/lib/products'
 
-// Saving a product revalidates the sitemap (src/collections/Products.ts); hourly refresh as a fallback.
-export const revalidate = 3600
+// Saving a product revalidates the sitemap (src/collections/Products.ts). The build has no database, so the
+// deployed copy lists no categories or products: refresh every 5 minutes so it is replaced soon after a deploy
+// (an hourly refresh left it without product URLs for up to an hour, found 2026-12-07). The deploy workflow
+// also requests it until the product URLs appear.
+export const revalidate = 300
 
 // Live, canonical pages only: add each new page here, with its trailing slash.
 const paths = [

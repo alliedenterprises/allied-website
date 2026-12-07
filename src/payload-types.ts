@@ -214,20 +214,29 @@ export interface ProductCategory {
    */
   heading?: string | null;
   /**
-   * Main categories: one short line under the page heading (the product count is added after it). Also used as the search snippet.
+   * Main categories: one short line under the page heading (the product count is shown above the heading). Also used as the search snippet.
    */
   intro?: string | null;
   /**
-   * Main categories: up to two small cards inside the navy banner, each with a short message and a button to another page. Keep the message to one short sentence. Left empty, two default cards are shown (ZKTeco page and quotation).
+   * Main categories: up to two short links under the intro in the navy banner, shown as "<question> <link label> →", e.g. "Need BioTime software? BioTime →". Left empty, a link to the ZKTeco page is shown. No need for a quotation link: the banner already has a "Get a Quote" button.
    */
   banners?:
     | {
         /**
-         * Bold coloured start, e.g. "Need BioTime software?"
+         * Short question before the link, e.g. "Need BioTime software?"
          */
         highlight: string;
+        /**
+         * Colour of the link.
+         */
         tone?: ('blue' | 'green') | null;
-        text: string;
+        /**
+         * Optional note for editors. Not shown on the website.
+         */
+        text?: string | null;
+        /**
+         * Link text, e.g. "BioTime".
+         */
         buttonLabel: string;
         href: string;
         id?: string | null;

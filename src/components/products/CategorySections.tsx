@@ -44,12 +44,13 @@ type Phone = { display: string; href: string }
 export type CategoryBanner = {
   tone?: 'blue' | 'green' | null
   highlight: string
-  text: string
+  /** Editor's note only: not shown since the banner was made compact (2026-12-07) */
+  text?: string | null
   buttonLabel: string
   href: string
 }
 
-/* ---------- Navy banner: badge, H1, intro + count, quick actions, info links ---------- */
+/* ---------- Navy banner: badge, count, H1, intro, one row of info links, quick actions ---------- */
 export function CategoryHero({
   badge,
   location,
@@ -73,7 +74,6 @@ export function CategoryHero({
   banners: readonly CategoryBanner[]
 }) {
   const countText = `${count} ${count === 1 ? 'product' : 'products'}`
-  const introText = intro ? `${intro} — ${countText}` : countText
   return (
     <section className={styles.hero} aria-labelledby="page-heading">
       <div className={`${styles.container} ${styles.heroInner}`}>
@@ -83,12 +83,30 @@ export function CategoryHero({
               <ShieldIcon />
               {badge}
             </span>
-            <span className={styles.heroLocation}>{location}</span>
+            <span className={styles.heroMetaItem}>{location}</span>
+            <span className={styles.heroMetaItem}>{countText}</span>
           </p>
           <h1 id="page-heading" className={styles.heroHeading}>
             {heading}
           </h1>
-          <p className={styles.heroIntro}>{introText}</p>
+          {intro && <p className={styles.heroIntro}>{intro}</p>}
+
+          {banners.length > 0 && (
+            <ul className={styles.heroLinks}>
+              {banners.map((b) => (
+                <li
+                  key={b.href + b.highlight}
+                  className={`${styles.heroLink} ${b.tone === 'green' ? styles.green : styles.blue}`}
+                >
+                  {b.highlight}
+                  <Link href={b.href} className={styles.heroLinkButton}>
+                    {b.buttonLabel}
+                    <ArrowIcon />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         <div className={styles.heroActions}>
           <a
@@ -111,28 +129,6 @@ export function CategoryHero({
             <span className={styles.srOnly}> {phone.display}</span>
           </a>
         </div>
-
-        {banners.length > 0 && (
-          <ul className={styles.heroLinks}>
-            {banners.map((b) => (
-              <li
-                key={b.href + b.highlight}
-                className={`${styles.heroLink} ${b.tone === 'green' ? styles.green : styles.blue}`}
-              >
-                <p className={styles.heroLinkText}>
-                  <ShieldIcon />
-                  <span>
-                    <strong>{b.highlight}</strong> {b.text}
-                  </span>
-                </p>
-                <Link href={b.href} className={styles.heroLinkButton}>
-                  {b.buttonLabel}
-                  <ArrowIcon />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
       <svg
         className={styles.wave}

@@ -134,7 +134,7 @@ export const ProductCategories: CollectionConfig = {
       maxLength: 400,
       admin: {
         description:
-          'Main categories: one short line under the page heading (the product count is added after it). ' +
+          'Main categories: one short line under the page heading (the product count is shown above the heading). ' +
           'Also used as the search snippet.',
         condition: (data) => !data?.parent,
       },
@@ -143,12 +143,12 @@ export const ProductCategories: CollectionConfig = {
       name: 'banners',
       type: 'array',
       maxRows: 2,
-      labels: { singular: 'Info card', plural: 'Info cards' },
+      labels: { singular: 'Info link', plural: 'Info links' },
       admin: {
         description:
-          'Main categories: up to two small cards inside the navy banner, each with a short message and a button ' +
-          'to another page. Keep the message to one short sentence. Left empty, two default cards are shown ' +
-          '(ZKTeco page and quotation).',
+          'Main categories: up to two short links under the intro in the navy banner, shown as ' +
+          '"<question> <link label> →", e.g. "Need BioTime software? BioTime →". Left empty, a link to the ' +
+          'ZKTeco page is shown. No need for a quotation link: the banner already has a "Get a Quote" button.',
         condition: (data) => !data?.parent,
       },
       fields: [
@@ -160,12 +160,15 @@ export const ProductCategories: CollectionConfig = {
               type: 'text',
               required: true,
               maxLength: 60,
-              admin: { description: 'Bold coloured start, e.g. "Need BioTime software?"' },
+              admin: {
+                description: 'Short question before the link, e.g. "Need BioTime software?"',
+              },
             },
             {
               name: 'tone',
               type: 'select',
               defaultValue: 'blue',
+              admin: { description: 'Colour of the link.' },
               options: [
                 { label: 'Blue', value: 'blue' },
                 { label: 'Green', value: 'green' },
@@ -173,11 +176,23 @@ export const ProductCategories: CollectionConfig = {
             },
           ],
         },
-        { name: 'text', type: 'text', required: true, maxLength: 160 },
+        {
+          // no longer shown since the banner was made compact (2026-12-07); kept so existing notes are not lost
+          name: 'text',
+          type: 'text',
+          maxLength: 160,
+          admin: { description: 'Optional note for editors. Not shown on the website.' },
+        },
         {
           type: 'row',
           fields: [
-            { name: 'buttonLabel', type: 'text', required: true, maxLength: 40 },
+            {
+              name: 'buttonLabel',
+              type: 'text',
+              required: true,
+              maxLength: 40,
+              admin: { description: 'Link text, e.g. "BioTime".' },
+            },
             {
               name: 'href',
               type: 'text',

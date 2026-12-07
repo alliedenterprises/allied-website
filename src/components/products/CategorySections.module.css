@@ -1,5 +1,5 @@
-/* Category page bands. Sizes follow the reference layout: 1104px column (16px gutter on phones),
-   20px H1 in a navy banner with 34px quick-action buttons and info cards, 40px grey product band. */
+/* Category page bands. 1104px column (16px gutter on phones), compact navy banner (20px H1, one row of
+   info links, 34px quick-action buttons), 40px grey product band. */
 .hero,
 .body,
 .content {
@@ -44,29 +44,44 @@
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 20px 0 48px; /* 28px of the bottom padding is the wave */
+  padding: 16px 0 40px; /* 28px of the bottom padding is the wave */
   /* same gradient as the breadcrumb bar above, so the two read as one band */
   background: linear-gradient(90deg, #13307a 0%, #1d3f9a 100%);
 }
 
+/* text on the left, quick actions on the right (below the text on narrow screens) */
 .heroInner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 16px 32px;
 }
 
 .heroText {
-  max-width: 640px;
+  flex: 1 1 420px;
+  max-width: 680px;
 }
 
 .heroMeta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 4px;
+  gap: 4px 8px;
+  margin: 0 0 6px;
+}
+
+/* "Doha, Qatar · 2 products" */
+.heroMetaItem {
+  font-size: 12px;
+  line-height: 16px;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.heroMetaItem + .heroMetaItem::before {
+  content: '·';
+  margin-right: 8px;
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .heroBadge {
@@ -87,12 +102,6 @@
   height: 11px;
 }
 
-.heroLocation {
-  font-size: 12px;
-  line-height: 16px;
-  color: rgba(255, 255, 255, 0.74);
-}
-
 .heroHeading {
   margin: 0;
   font-size: 20px;
@@ -102,15 +111,16 @@
 }
 
 .heroIntro {
-  margin: 0;
-  font-size: 12px;
-  line-height: 16px;
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 18px;
   color: rgba(255, 255, 255, 0.74);
 }
 
 .heroActions {
   position: relative;
   display: flex;
+  flex: none;
   flex-wrap: wrap;
   gap: 8px;
 }
@@ -183,86 +193,58 @@
   fill: var(--c-body-band);
 }
 
-/* ---------- Info links inside the banner: two translucent cards side by side ---------- */
+/* ---------- Info links: one quiet row under the intro, e.g. "ZKTeco in Qatar? ZKTeco Qatar →" ---------- */
 .heroLinks {
-  display: grid;
-  flex-basis: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 12px;
-  margin: 4px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .blue {
   --link-accent: #c7d4f5;
-  --link-button: #2f5bd3;
 }
 
 .green {
   --link-accent: #86efac;
-  --link-button: #15803d;
 }
 
 .heroLink {
-  display: flex;
+  display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 10px 10px 14px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 12px;
-}
-
-.heroLinkText {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 0;
+  gap: 6px;
   font-size: 12px;
   line-height: 16px;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.heroLinkText svg {
-  width: 15px;
-  height: 15px;
-  flex: none;
-  margin-top: 0.5px;
-  color: var(--link-accent);
-}
-
-.heroLinkText strong {
-  font-weight: 600;
-  color: var(--link-accent);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .heroLinkButton {
   display: inline-flex;
-  flex: none;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 8px 14px;
-  font-size: 12px;
+  gap: 4px;
   font-weight: 600;
-  line-height: 16px;
-  color: #fff;
-  text-decoration: none;
-  background: var(--link-button);
-  border-radius: 8px;
-  transition: filter 0.2s;
+  color: var(--link-accent);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
 }
 
 .heroLinkButton:hover {
-  filter: brightness(1.12);
+  text-decoration-color: currentColor;
 }
 
 .heroLinkButton svg {
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s;
+}
+
+.heroLinkButton:hover svg {
+  transform: translateX(2px);
 }
 /* ---------- Grey product band ---------- */
 .body {
@@ -287,7 +269,8 @@
 
 .heroLinkButton:focus-visible {
   outline: 2px solid #fff;
-  outline-offset: 3px;
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 /* ---------- Responsive ---------- */
@@ -297,14 +280,7 @@
   }
 
   .heroLinks {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-
-  .heroLink {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 10px 12px;
+    gap: 6px;
   }
 }

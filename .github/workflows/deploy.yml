@@ -244,6 +244,76 @@ jobs:
 
           throw "Deployment timed out after 10 minutes. Last result: $result"
 
+      - name: Replace pages built without the database
+        # The build runs on GitHub without database access, so the first cached copy of every page has no product
+        # categories: no Products menu, and "catalogue is being updated" on /products/. Pages refresh themselves
+        # (revalidate = 300 in the frontend layout), but until each one does, visitors and Googlebot can get the
+        # empty copy. Requesting a page starts its refresh, so every sitemap page is requested until it is served
+        # with the category links, and the sitemap until it lists the category pages (the build copy counts as
+        # fresh for up to 5 minutes after the deploy, hence the retries).
+        # The site is already live at this point, so a problem here is reported as a warning, not a failure.
+        continue-on-error: true
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $site = "https://alliedeprs.com"
+          # every public page has the Products menu, which links to each main category
+          $categoryLink = 'href="/products/[a-z0-9-]+/"'
+          # the refreshed sitemap lists the category pages
+          $sitemapCategory = '<loc>https://alliedeprs\.com/products/[a-z0-9-]+/</loc>'
+
+          function Get-PageContent([string]$url) {
+            try {
+              return (Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 60).Content
+            }
+            catch {
+              Write-Warning "$url : $($_.Exception.Message)"
+              return ""
+            }
+          }
+
+          function Test-Refreshed([string]$url) {
+            $pattern = if ($url -like "*/sitemap.xml") { $sitemapCategory } else { $categoryLink }
+            return (Get-PageContent $url) -match $pattern
+          }
+
+          $urls = @()
+          $sitemap = Get-PageContent "$site/sitemap.xml"
+          if ($sitemap) {
+            $urls = @(([xml]$sitemap).urlset.url | ForEach-Object { $_.loc })
+          }
+          if ($urls.Count -eq 0) {
+            Write-Warning "Could not read the sitemap; refreshing the homepage and /products/ only."
+            $urls = @("$site/", "$site/products/")
+          }
+
+          # the sitemap itself is cached the same way
+          $urls += "$site/sitemap.xml"
+
+          $pending = New-Object System.Collections.Generic.List[string]
+          $urls | ForEach-Object { $pending.Add($_) }
+          $deadline = (Get-Date).AddMinutes(7)
+
+          while ($pending.Count -gt 0 -and (Get-Date) -lt $deadline) {
+            foreach ($url in @($pending)) {
+              if (Test-Refreshed $url) {
+                [void]$pending.Remove($url)
+              }
+            }
+            if ($pending.Count -gt 0) {
+              Write-Host "$($pending.Count) page(s) still on the build copy; checking again in 20 seconds."
+              Start-Sleep -Seconds 20
+            }
+          }
+
+          if ($pending.Count -gt 0) {
+            Write-Warning ("Still served without the product categories after 7 minutes: " + ($pending -join ", "))
+          }
+          else {
+            Write-Host "All $($urls.Count) URLs (sitemap pages and the sitemap) are served with the product categories."
+          }
+
       - name: Empty the incoming folder
         # Runs only after the controller reported SUCCESS: the release has been copied into its Blue/Green slot,
         # so this copy (~330 MB) is no longer used. The next run refills the folder before it migrates.
