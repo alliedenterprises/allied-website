@@ -45,6 +45,12 @@ export const metadata: Metadata = {
   },
 }
 
+// The build runs without the database, so the build-time HTML has no Products dropdown. Re-render every public
+// page at most every 5 minutes so the header gets the categories from Payload. The header is in this layout and
+// is not re-fetched on client-side navigation, so every page must have it. The lowest revalidate of a route's
+// layout and page wins, so this also applies to the product pages (they set 3600).
+export const revalidate = 300
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // Products dropdown = main product categories from Payload; saving a category revalidates every page's header
   const navItems = withProductMenu(mainNav, await getMenuCategories())

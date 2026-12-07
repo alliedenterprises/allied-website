@@ -332,22 +332,41 @@
   display: none;
 }
 
-/* small laptops: tighter menu so every link and the CTA fit inside the bar */
-@media (max-width: 1320px) {
-  .header {
-    gap: 14px;
-  }
-
+/* Laptops: tighter menu so every link fits before the theme button and CTA. Without these steps the menu
+   ran under the theme button (measured 2026-12-07, Products dropdown included: up to 37px too wide between
+   1181 and 1440px). With them every width from 1181px up keeps at least a 28px gap. Re-measure if menu
+   items are added or renamed. */
+@media (max-width: 1500px) {
   .navLink {
     padding: 10px 8px;
+  }
+}
+
+@media (max-width: 1380px) {
+  .navLink {
+    padding: 10px 6px;
     font-size: 14.5px;
   }
 }
 
-@media (max-width: 1260px) {
+@media (max-width: 1320px) {
+  .header {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 1279px) {
   .navLink {
-    gap: 4px;
-    padding: 10px 6px;
+    gap: 3px;
+    padding: 10px 4px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 1220px) {
+  .navLink {
+    padding: 10px 3px;
+    font-size: 13.5px;
   }
 }
 
