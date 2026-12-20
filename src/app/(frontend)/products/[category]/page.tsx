@@ -11,6 +11,7 @@ import {
 } from '@/components/products/CategorySections'
 import { CtaBanner } from '@/components/sections/CtaBanner'
 import { ProductBreadcrumbBar } from '@/components/products/ProductBreadcrumbBar'
+import { ProductSearchInput, ProductSearchProvider } from '@/components/products/ProductSearch'
 import styles from '@/components/products/ProductsLayout.module.css'
 import { RelatedLinks } from '@/components/products/RelatedLinks'
 import { RichTextContent, hasRichText } from '@/components/products/RichTextContent'
@@ -101,38 +102,49 @@ export default async function CategoryPage({ params }: Props) {
         parents={[{ name: 'Products', path: productsPage.path }]}
       />
 
-      <CategoryHero
-        badge={categoryPage.heroBadge}
-        location={categoryPage.heroLocation}
-        heading={category.heading || category.name}
-        intro={category.intro}
-        count={products.length}
-        whatsappHref={whatsappHref}
-        quoteHref={productsPage.contact.href}
-        phone={company.phone}
-        banners={banners}
-      />
-
-      <CategoryBody>
-        <CategoryBrowser
-          products={cards}
-          subcategories={subcategories.map((s) => ({
-            id: s.id,
-            name: s.name,
-            icon: s.icon,
-            count: s.count,
-          }))}
-          filterHeading={category.filterHeading || undefined}
-          variant={detailed ? 'detailed' : 'compact'}
-          related={<RelatedLinks heading="Related products" links={relatedLinks} />}
-          empty={
-            <p className={styles.empty}>
-              Products in this category are being added. For current models and prices,{' '}
-              <Link href={productsPage.empty.cta.href}>{productsPage.empty.cta.label}</Link>.
-            </p>
+      {/* the search box in the banner filters the product grid below it (browser only; all products stay in the HTML) */}
+      <ProductSearchProvider key={category.slug}>
+        <CategoryHero
+          badge={categoryPage.heroBadge}
+          location={categoryPage.heroLocation}
+          heading={category.heading || category.name}
+          intro={category.intro}
+          count={products.length}
+          whatsappHref={whatsappHref}
+          quoteHref={productsPage.contact.href}
+          phone={company.phone}
+          banners={banners}
+          search={
+            products.length > 0 && (
+              <ProductSearchInput
+                label={`Search products in ${category.name}`}
+                placeholder={`Search ${category.name}…`}
+              />
+            )
           }
         />
-      </CategoryBody>
+
+        <CategoryBody>
+          <CategoryBrowser
+            products={cards}
+            subcategories={subcategories.map((s) => ({
+              id: s.id,
+              name: s.name,
+              icon: s.icon,
+              count: s.count,
+            }))}
+            filterHeading={category.filterHeading || undefined}
+            variant={detailed ? 'detailed' : 'compact'}
+            related={<RelatedLinks heading="Related products" links={relatedLinks} />}
+            empty={
+              <p className={styles.empty}>
+                Products in this category are being added. For current models and prices,{' '}
+                <Link href={productsPage.empty.cta.href}>{productsPage.empty.cta.label}</Link>.
+              </p>
+            }
+          />
+        </CategoryBody>
+      </ProductSearchProvider>
 
       {hasRichText(category.content) && (
         <CategoryContent label={`About ${category.name}`}>

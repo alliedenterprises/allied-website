@@ -129,6 +129,11 @@
 }
 
 /* ---------- Grid ---------- */
+/* the banner's search scrolls here on Enter: leave room for the sticky header (128px, 104px on tablets/phones) */
+.main {
+  scroll-margin-top: 140px;
+}
+
 .status {
   margin: 0 0 16px;
   font-size: 14px;
@@ -148,6 +153,56 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* search with no matching product */
+.noResults {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 20px 24px;
+  background: var(--header-solid);
+  border: 1px dashed var(--c-line);
+  border-radius: 16px;
+}
+
+.noResultsText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--c-body);
+}
+
+.clearSearch {
+  flex: none;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  color: #fff;
+  background: #2f5bd3;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.clearSearch:hover {
+  filter: brightness(1.08);
+}
+
+.clearSearch:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1180px) {
+  .main {
+    scroll-margin-top: 116px;
+  }
 }
 
 /* ---------- Below 1024px: chips above the grid, related links after it ---------- */

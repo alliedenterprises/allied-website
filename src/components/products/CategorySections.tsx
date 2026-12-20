@@ -50,7 +50,7 @@ export type CategoryBanner = {
   href: string
 }
 
-/* ---------- Navy banner: badge, count, H1, intro, one row of info links, quick actions ---------- */
+/* ---------- Navy banner: badge, count, H1, intro, one row of info links; quick actions + search ---------- */
 export function CategoryHero({
   badge,
   location,
@@ -61,6 +61,7 @@ export function CategoryHero({
   quoteHref,
   phone,
   banners,
+  search,
 }: {
   badge: string
   location: string
@@ -72,6 +73,8 @@ export function CategoryHero({
   phone: Phone
   /** compact info cards under the heading row, inside the banner (keeps the products high on the screen) */
   banners: readonly CategoryBanner[]
+  /** product search shown under the quick actions (ProductSearchInput) */
+  search?: ReactNode
 }) {
   const countText = `${count} ${count === 1 ? 'product' : 'products'}`
   return (
@@ -108,26 +111,29 @@ export function CategoryHero({
             </ul>
           )}
         </div>
-        <div className={styles.heroActions}>
-          <a
-            href={whatsappHref}
-            className={styles.heroWhatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <WhatsAppIcon />
-            WhatsApp
-            <span className={styles.srOnly}> (opens in a new tab)</span>
-          </a>
-          <Link href={quoteHref} className={styles.heroQuote}>
-            Get a Quote
-            <ArrowIcon />
-          </Link>
-          <a href={phone.href} className={styles.heroCall}>
-            <PhoneIcon />
-            Call
-            <span className={styles.srOnly}> {phone.display}</span>
-          </a>
+        <div className={styles.heroAside}>
+          <div className={styles.heroActions}>
+            <a
+              href={whatsappHref}
+              className={styles.heroWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsAppIcon />
+              WhatsApp
+              <span className={styles.srOnly}> (opens in a new tab)</span>
+            </a>
+            <Link href={quoteHref} className={styles.heroQuote}>
+              Get a Quote
+              <ArrowIcon />
+            </Link>
+            <a href={phone.href} className={styles.heroCall}>
+              <PhoneIcon />
+              Call
+              <span className={styles.srOnly}> {phone.display}</span>
+            </a>
+          </div>
+          {search}
         </div>
       </div>
       <svg

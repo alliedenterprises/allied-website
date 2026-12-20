@@ -1,0 +1,104 @@
+/* Search box in the navy category banner, under the quick-action buttons (same width as their row) */
+.form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+}
+
+.icon {
+  position: absolute;
+  left: 12px;
+  width: 15px;
+  height: 15px;
+  color: #6a7282;
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  height: 38px;
+  padding: 0 38px 0 36px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  color: #101828;
+  background: #fff;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.12);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: #6a7282;
+  opacity: 1;
+}
+
+/* the browser's own clear button would clash with ours */
+.input::-webkit-search-cancel-button,
+.input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* same focus ring as the banner's buttons */
+.input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.clear {
+  position: absolute;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: #6a7282;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.clear:hover {
+  color: #101828;
+  background: #f3f4f6;
+}
+
+.clear:focus-visible {
+  outline: 2px solid #2f5bd3;
+  outline-offset: 1px;
+}
+
+.clear svg {
+  width: 14px;
+  height: 14px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* phones: 16px text, otherwise iOS Safari zooms the page when the field is focused */
+@media (max-width: 640px) {
+  .input {
+    height: 42px;
+    font-size: 16px;
+  }
+}
